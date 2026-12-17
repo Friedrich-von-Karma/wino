@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Elektronika od zera — podręcznik</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:18mm 17mm 20mm}
+*{box-sizing:border-box}
+body{font:10.6pt/1.55 Inter,sans-serif;color:#15231c;margin:0}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.1;color:#0b4a31}
+h1{font-size:34pt;margin:0}
+h2{font-size:21pt;margin:0 0 10px;padding-top:4px;break-before:page;border-bottom:3px solid #e3a94f;padding-bottom:6px}
+h3{font-size:13.5pt;margin:18px 0 6px}
+p{margin:0 0 8px}
+ul,ol{margin:0 0 8px;padding-left:20px}li{margin-bottom:3px}
+.cover{height:255mm;display:flex;flex-direction:column;justify-content:space-between;background:#0b4a31;color:#f3f7f1;margin:-18mm -17mm 0;padding:28mm 20mm 20mm;
+background-image:radial-gradient(circle at 12px 12px,rgba(227,169,79,.25) 3px,transparent 4px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:96px 96px,24px 24px,24px 24px}
+.cover h1{color:#fff;font-size:46pt}
+.cover .sub{font-size:16pt;color:#f6cf7f;margin-top:14px;font-family:"Space Grotesk"}
+.cover p{font-size:12pt;max-width:140mm;color:#d7e8de}
+.box{border-radius:8px;padding:10px 14px;margin:10px 0;break-inside:avoid}
+.tip{background:#eaf5ef;border-left:5px solid #1d7a55}
+.warn{background:#fdecef;border-left:5px solid #d43a55}
+.ex{background:#fff7e8;border-left:5px solid #e3a94f}
+.box b.t{display:block;font-family:"Space Grotesk";font-size:11.5pt;margin-bottom:3px}
+.fx{display:inline-block;font:700 15pt "Space Grotesk";background:#0b4a31;color:#fff;padding:6px 14px;border-radius:8px;margin:4px 0 8px}
+table{border-collapse:collapse;width:100%;margin:6px 0 12px;font-size:9.8pt;break-inside:avoid}
+th,td{border:1px solid #c9d8d0;padding:5px 8px;text-align:left;vertical-align:top}
+th{background:#0b4a31;color:#fff;font-weight:600}
+tr:nth-child(even) td{background:#f4f8f6}
+svg{display:block;margin:8px auto;max-width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.toc li{margin-bottom:4px}
+.small{font-size:9pt;color:#4a5d53}
+.sw{display:inline-block;width:12px;height:12px;border:1px solid #555;vertical-align:-1px;margin-right:4px}
+a{color:#0b6a45}
+.ans{columns:2;column-gap:22px}
+.ans li{break-inside:avoid}
+.keep{break-inside:avoid}
+code{background:#eef3f0;padding:1px 4px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<section class="cover">
+<div>
+<svg width="120" height="140" viewBox="0 0 92 110" style="margin:0 0 20px"><path d="M18 46 a28 28 0 0 1 56 0 v26 h-56z" fill="#ff4f6d"/><path d="M26 30 a22 22 0 0 1 16 -10" stroke="#ffd0d8" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="12" y="70" width="68" height="10" rx="4" fill="#c63a52"/><rect x="30" y="80" width="6" height="26" fill="#e3a94f"/><rect x="56" y="80" width="6" height="20" fill="#e3a94f"/><ellipse cx="36" cy="48" rx="5" ry="6" fill="#2b0a12"/><ellipse cx="56" cy="48" rx="5" ry="6" fill="#2b0a12"/><path d="M34 60 Q46 74 58 60" stroke="#2b0a12" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+<h1>Elektronika od zera</h1>
+<div class="sub">Podręcznik do kroku 1: podstawy, zanim zaprojektujesz własną płytkę PCB</div>
+</div>
+<div>
+<p>Napisane prostym językiem, bez wyższej matematyki. Każdy rozdział to: wyjaśnienie na chłopski rozum, wzór, przykład policzony krok po kroku i rzeczy, o których warto pamiętać. Na końcu: ściąga, 30 zadań z odpowiedziami, słowniczek polsko-angielski do datasheetów i lista linków.</p>
+<p>Uzupełnienie: aplikacja „Iskra” z lekcjami i quizami w stylu Duolingo.</p>
+</div>
+</section>
+
+<h2>Jak korzystać z tego podręcznika</h2>
+<p>Nie musisz być dobry z matematyki. Wystarczy mnożenie, dzielenie i kalkulator w telefonie. Elektronika na poziomie hobbystycznym to w 80% <b>trzy wzory</b> i umiejętność czytania dokumentacji.</p>
+<h3>Plan na 4 tygodnie (ok. 30–45 minut dziennie)</h3>
+<table>
+<tr><th>Tydzień</th><th>Czytasz</th><th>W aplikacji</th><th>Robisz rękami</th></tr>
+<tr><td>1</td><td>Rozdz. 1–4: prąd, napięcie, opór, przedrostki, prawo Ohma, moc</td><td>Lekcje 1–4 + codziennie trening</td><td>Kup zestaw startowy i multimetr. Zmierz napięcie baterii.</td></tr>
+<tr><td>2</td><td>Rozdz. 5–7: łączenie rezystorów, Kirchhoff, dzielnik, rezystory w praktyce</td><td>Lekcje 5–7</td><td>Na płytce stykowej: LED z rezystorem, dzielnik, zmierz napięcia.</td></tr>
+<tr><td>3</td><td>Rozdz. 8–11: kondensatory, diody, LED, tranzystory, zasilanie</td><td>Lekcje 8–11</td><td>Tranzystor jako przełącznik, Arduino miga LED-em przez tranzystor.</td></tr>
+<tr><td>4</td><td>Rozdz. 12–14: schematy, datasheety, narzędzia, lutowanie</td><td>Lekcje 12–13 i egzamin</td><td>Pierwsze lutowanie (zestaw do nauki). Narysuj swój pierwszy schemat.</td></tr>
+</table>
+<div class="box tip"><b class="t">Najważniejsza zasada nauki</b>Czytaj rozdział, rób lekcję w aplikacji, a potem <b>buduj to na płytce stykowej</b> i mierz multimetrem. Teoria bez praktyki ulatuje po tygodniu, a teoria z praktyką zostaje na lata.</div>
+<h3>Spis treści</h3>
+<ol class="toc">
+<li>Prąd, napięcie, opór: analogia z wodą</li>
+<li>Przedrostki i jednostki</li>
+<li>Prawo Ohma</li>
+<li>Moc, ciepło i baterie</li>
+<li>Łączenie szeregowe i równoległe</li>
+<li>Prawa Kirchhoffa i dzielnik napięcia</li>
+<li>Rezystory w praktyce: kod kolorów, SMD, pull-up</li>
+<li>Kondensatory</li>
+<li>Diody i diody LED</li>
+<li>Tranzystory: BJT i MOSFET</li>
+<li>Zasilanie: stabilizatory i przetwornice</li>
+<li>Schematy i symbole</li>
+<li>Jak czytać datasheet</li>
+<li>Narzędzia: multimetr, płytka stykowa, lutowanie, bezpieczeństwo</li>
+<li>Ściąga wzorów</li>
+<li>30 zadań z odpowiedziami</li>
+<li>Słowniczek polsko-angielski</li>
+<li>Co czytać i oglądać dalej (linki)</li>
+<li>Lista zakupów na start</li>
+</ol>
+
+<h2>1. Prąd, napięcie, opór</h2>
+<p>Wszystko w elektronice kręci się wokół trzech wielkości. Jeśli je zrozumiesz, resztę da się zbudować na nich.</p>
+<h3>Prąd (I), mierzony w amperach [A]</h3>
+<p>W metalowym drucie są <b>elektrony</b>, które mogą się swobodnie przesuwać. Kiedy przesuwają się w jedną stronę, płynie <b>prąd</b>. Im więcej ładunku przepływa w ciągu sekundy, tym większy prąd.</p>
+<ul><li>LED świeci przy ok. 5–20 mA (miliamperów).</li><li>Arduino pobiera ok. 20–50 mA.</li><li>Silniczek z zabawki: 100–500 mA.</li><li>Czajnik elektryczny: ok. 9 A (dlatego go nie dotykamy).</li></ul>
+<h3>Napięcie (U), mierzone w woltach [V]</h3>
+<p>Napięcie to „siła”, która pcha elektrony. Bateria jest jak pompa: po jednej stronie (plus) robi „wysokie ciśnienie”, po drugiej (minus) „niskie”. Napięcie zawsze mierzy się <b>między dwoma punktami</b>. Nie ma sensu pytać „jakie napięcie jest w tym punkcie” bez dopowiedzenia „względem czego”. Zwykle względem <b>masy</b>.</p>
+<h3>Opór, czyli rezystancja (R), mierzony w omach [Ω]</h3>
+<p>Opór mówi, jak bardzo coś utrudnia przepływ prądu. Gruby miedziany przewód ma opór prawie zerowy. <b>Rezystor</b> to element, który ma celowo dobrany opór, np. 220 Ω albo 10 kΩ.</p>
+<h3>Analogia z wodą: zapamiętaj ten obrazek</h3>
+<svg viewBox="0 0 420 160" width="420"><rect x="10" y="20" width="70" height="110" rx="8" fill="#2f86c9"/><rect x="10" y="20" width="70" height="30" rx="8" fill="#9fd4ff"/><text x="45" y="150" fill="#0b4a31" font-size="13" text-anchor="middle" font-weight="700">wieża = napięcie</text><rect x="80" y="104" width="300" height="18" fill="#2f86c9"/><rect x="220" y="108" width="50" height="10" fill="#fff"/><rect x="220" y="104" width="50" height="4" fill="#8a5d1c"/><rect x="220" y="118" width="50" height="4" fill="#8a5d1c"/><text x="245" y="94" fill="#0b4a31" font-size="13" text-anchor="middle" font-weight="700">zwężenie = opór</text><path d="M110 113 h60 m-10 -6 l10 6 l-10 6" stroke="#fff" stroke-width="3" fill="none"/><text x="150" y="150" fill="#0b4a31" font-size="13" text-anchor="middle" font-weight="700">przepływ = prąd</text></svg>
+<table><tr><th>Elektronika</th><th>Woda</th><th>Jednostka</th></tr>
+<tr><td>Napięcie U</td><td>Ciśnienie (wysokość wieży)</td><td>wolt, V</td></tr>
+<tr><td>Prąd I</td><td>Ile litrów przepływa na sekundę</td><td>amper, A</td></tr>
+<tr><td>Opór R</td><td>Zwężenie rury</td><td>om, Ω</td></tr>
+<tr><td>Bateria</td><td>Pompa</td><td></td></tr>
+<tr><td>Przewód</td><td>Szeroka rura</td><td></td></tr>
+<tr><td>Wyłącznik</td><td>Zawór</td><td></td></tr></table>
+<p>Wyższa wieża (większe napięcie) → więcej wody płynie. Węższa rura (większy opór) → mniej wody płynie. To jest dosłownie prawo Ohma, tylko jeszcze bez wzoru.</p>
+<h3>Obwód musi być zamknięty</h3>
+<p>Prąd płynie <b>w pętli</b>: z plusa baterii, przez przewody i elementy, z powrotem do minusa. Jeżeli przerwiesz pętlę w dowolnym miejscu, prąd przestaje płynąć <b>wszędzie</b>, nie tylko za przerwą. Tak działa każdy wyłącznik.</p>
+<p><b>Zwarcie</b> to sytuacja, w której plus łączy się z minusem prawie bez oporu. Wtedy płynie ogromny prąd: przewody się grzeją, bateria może się zapalić, zasilacz się wyłącza. Zwarć unikamy jak ognia (dosłownie).</p>
+<h3>Masa (GND)</h3>
+<p>Masa to umowny „poziom zero”, od którego mierzymy wszystkie napięcia, jak wysokość mierzymy od poziomu morza. W układach zasilanych z baterii masa to po prostu <b>minus</b>. Na schematach ma symbol trzech poziomych kresek albo napis GND.</p>
+<h3>Prąd stały i zmienny</h3>
+<p><b>Prąd stały (DC)</b> płynie cały czas w jedną stronę: baterie, akumulatory, zasilacze USB, ładowarki. <b>Prąd zmienny (AC)</b> zmienia kierunek, w gniazdku 50 razy na sekundę, przy 230 V. Na początku pracujesz <b>wyłącznie z prądem stałym do ok. 12–24 V</b>. Gniazdko 230 V może zabić.</p>
+<div class="box tip"><b class="t">Zapamiętaj</b>Napięcie pcha, prąd płynie, opór hamuje. Obwód musi być zamknięty. Napięcie mierzy się między dwoma punktami.</div>
+
+<h2>2. Przedrostki i jednostki</h2>
+<p>W elektronice ciągle mamy do czynienia z liczbami bardzo małymi (kondensator 0,0000001 F) albo bardzo dużymi (rezystor 1 000 000 Ω). Zamiast pisać zera, używamy przedrostków, dokładnie tak jak przy kilogramie albo milimetrze.</p>
+<table><tr><th>Przedrostek</th><th>Symbol</th><th>Mnożnik</th><th>Przykład</th></tr>
+<tr><td>mega</td><td>M</td><td>× 1 000 000</td><td>1 MΩ = 1 000 000 Ω</td></tr>
+<tr><td>kilo</td><td>k</td><td>× 1000</td><td>4,7 kΩ = 4700 Ω</td></tr>
+<tr><td>(brak)</td><td></td><td>× 1</td><td>5 V</td></tr>
+<tr><td>mili</td><td>m</td><td>÷ 1000</td><td>20 mA = 0,02 A</td></tr>
+<tr><td>mikro</td><td>µ (lub u)</td><td>÷ 1 000 000</td><td>10 µF = 0,00001 F</td></tr>
+<tr><td>nano</td><td>n</td><td>÷ 1 000 000 000</td><td>100 nF = 0,1 µF</td></tr>
+<tr><td>piko</td><td>p</td><td>÷ 1 000 000 000 000</td><td>22 pF</td></tr></table>
+<h3>Jak zamieniać bez myślenia</h3>
+<p>Każdy krok w tabeli to <b>×1000</b>. Idąc w dół tabeli (na mniejszą jednostkę), <b>mnożysz przez 1000</b>, a idąc w górę, <b>dzielisz przez 1000</b>.</p>
+<div class="box ex"><b class="t">Przykłady</b>
+0,02 A → mA: w dół o jeden krok → × 1000 → <b>20 mA</b><br>
+4700 Ω → kΩ: w górę o jeden krok → ÷ 1000 → <b>4,7 kΩ</b><br>
+100 nF → µF: w górę → ÷ 1000 → <b>0,1 µF</b><br>
+2,2 MΩ → kΩ: w dół → × 1000 → <b>2200 kΩ</b></div>
+<h3>Zapis „4k7”</h3>
+<p>Na schematach i w sklepach zobaczysz zapis, w którym <b>litera stoi w miejscu przecinka</b>: 4k7 = 4,7 kΩ, 2M2 = 2,2 MΩ, 4R7 = 4,7 Ω (R oznacza „same omy”), 4n7 = 4,7 nF. Robi się tak, bo przecinek łatwo zgubić przy kserowaniu, a literę nie.</p>
+<h3>Przydatne triki do liczenia w głowie</h3>
+<ul>
+<li><b>V ÷ kΩ = mA.</b> 5 V na 1 kΩ to 5 mA. Nie trzeba zamieniać na ampery.</li>
+<li><b>V ÷ mA = kΩ.</b> 12 V i 4 mA → 3 kΩ.</li>
+<li><b>V × mA = mW.</b> 5 V × 100 mA = 500 mW = 0,5 W.</li>
+<li><b>kΩ × mA = V.</b> 2 kΩ × 3 mA = 6 V.</li>
+</ul>
+<div class="box warn"><b class="t">Najczęstszy błąd początkujących</b>Mieszanie jednostek: wstawianie do wzoru „20” zamiast „0,02” dla 20 mA. Albo zamieniaj wszystko na podstawowe jednostki (V, A, Ω), albo używaj par z trików powyżej.</div>
+
+<h2>3. Prawo Ohma</h2>
+<p>Najważniejszy wzór w całej elektronice. Używa się go dziesiątki razy przy każdym projekcie.</p>
+<p class="fx">U = I · R</p>
+<p>Napięcie (V) = prąd (A) × opór (Ω). Z niego wynikają dwa pozostałe warianty: <b>I = U / R</b> oraz <b>R = U / I</b>.</p>
+<div class="two keep"><div>
+<svg viewBox="0 0 220 170" width="200"><path d="M110 10 L210 160 L10 160 Z" fill="#eaf5ef" stroke="#0b4a31" stroke-width="4"/><line x1="45" y1="105" x2="175" y2="105" stroke="#0b4a31" stroke-width="3"/><line x1="110" y1="105" x2="110" y2="160" stroke="#0b4a31" stroke-width="3"/><text x="110" y="88" font-size="34" font-weight="700" fill="#0b4a31" text-anchor="middle">U</text><text x="70" y="145" font-size="30" font-weight="700" fill="#0b4a31" text-anchor="middle">I</text><text x="150" y="145" font-size="30" font-weight="700" fill="#0b4a31" text-anchor="middle">R</text></svg></div>
+<div><h3 style="margin-top:0">Trójkąt Ohma</h3><p>Zasłoń palcem to, czego szukasz:</p><ul><li>szukasz <b>U</b>: zostaje I obok R → <b>I · R</b></li><li>szukasz <b>I</b>: zostaje U nad R → <b>U / R</b></li><li>szukasz <b>R</b>: zostaje U nad I → <b>U / I</b></li></ul></div></div>
+<h3>Jak to rozumieć</h3>
+<ul><li>Większe napięcie przy tym samym oporze → <b>większy prąd</b> (proporcjonalnie: 2× napięcie = 2× prąd).</li><li>Większy opór przy tym samym napięciu → <b>mniejszy prąd</b>.</li><li>Żeby przez coś płynął prąd, musi być na tym napięcie. Napięcie bez obwodu nie daje prądu.</li></ul>
+<div class="box ex"><b class="t">Przykład 1: szukamy prądu</b>Bateria 9 V, rezystor 1 kΩ.<br>1. Zamieniamy: 1 kΩ = 1000 Ω.<br>2. I = U / R = 9 / 1000 = 0,009 A.<br>3. 0,009 A = <b>9 mA</b>. (Trik: 9 V / 1 kΩ = 9 mA.)</div>
+<div class="box ex"><b class="t">Przykład 2: szukamy napięcia</b>Przez rezystor 220 Ω płynie 15 mA. Jakie jest na nim napięcie?<br>U = I · R = 0,015 A · 220 Ω = <b>3,3 V</b>.</div>
+<div class="box ex"><b class="t">Przykład 3: szukamy oporu</b>Chcesz, żeby przy 12 V płynęło 4 mA.<br>R = U / I = 12 V / 0,004 A = <b>3000 Ω = 3 kΩ</b>. (Trik: 12 / 4 = 3 kΩ.)</div>
+<h3>Gdzie tego użyjesz</h3>
+<p>Dobór rezystora do LED, rezystora do bazy tranzystora, sprawdzenie ile prądu pobierze układ, sprawdzenie czy nie przekroczysz prądu pinu mikrokontrolera (zwykle max 20–40 mA na pin). Praktycznie wszędzie.</p>
+<div class="box tip"><b class="t">Zapamiętaj</b>U = I · R. Jednostki: V, A, Ω (albo V, mA, kΩ). Kiedy coś nie działa, pierwsze pytanie brzmi: jakie tu jest napięcie i jaki prąd?</div>
+
+<h2>4. Moc, ciepło i baterie</h2>
+<p class="fx">P = U · I</p>
+<p>Moc (W) = napięcie (V) × prąd (A). Moc mówi, <b>ile energii na sekundę</b> zużywa element. Podstawiając prawo Ohma, dostajemy dwa przydatne warianty:</p>
+<p class="fx">P = I² · R</p> &nbsp; <p class="fx">P = U² / R</p>
+<h3>Dlaczego moc jest ważna</h3>
+<p>W rezystorze <b>cała moc zamienia się w ciepło</b>. Każdy element ma maksymalną moc, jaką może bezpiecznie oddać jako ciepło:</p>
+<table><tr><th>Element</th><th>Typowa maksymalna moc</th></tr>
+<tr><td>Rezystor przewlekany (zwykły, mały)</td><td>0,25 W (¼ W)</td></tr>
+<tr><td>Rezystor SMD 0603</td><td>ok. 0,1 W</td></tr>
+<tr><td>Rezystor SMD 1206</td><td>ok. 0,25 W</td></tr>
+<tr><td>Rezystor mocy (ceramiczny „cegiełka”)</td><td>5–10 W</td></tr></table>
+<div class="box ex"><b class="t">Przykład: czy rezystor wytrzyma?</b>Rezystor 100 Ω podłączony do 12 V. P = U² / R = 144 / 100 = <b>1,44 W</b>. Zwykły rezystor 0,25 W się spali. Trzeba dać rezystor min. 2 W (zawsze z zapasem, najlepiej 2×).</div>
+<div class="box ex"><b class="t">Przykład: ile pobiera urządzenie</b>Taśma LED 12 V pobiera 1,5 A. P = 12 · 1,5 = <b>18 W</b>. Zasilacz dobierasz z zapasem, np. 12 V / 2,5 A (30 W).</div>
+<h3>Baterie i akumulatory</h3>
+<p>Pojemność podaje się w <b>mAh</b> (miliamperogodzinach). 2000 mAh oznacza, że bateria może dawać 2000 mA przez godzinę, albo 200 mA przez 10 godzin, albo 20 mA przez 100 godzin. W praktyce trochę mniej.</p>
+<p class="fx">czas [h] ≈ pojemność [mAh] / prąd [mA]</p>
+<table><tr><th>Źródło</th><th>Napięcie</th><th>Uwagi</th></tr>
+<tr><td>Bateria AA/AAA (alkaliczna)</td><td>1,5 V (spada do ~1 V)</td><td>bezpieczna, dobra na start</td></tr>
+<tr><td>Akumulator NiMH AA</td><td>1,2 V</td><td>bezpieczny</td></tr>
+<tr><td>Bateria 9 V</td><td>9 V</td><td>mała pojemność (~500 mAh)</td></tr>
+<tr><td>Ogniwo Li-ion 18650 / Li-Po</td><td>3,7 V (4,2 V pełne, ~3,0 V puste)</td><td>wymaga układu ładowania i ochrony; zwarcie = pożar</td></tr>
+<tr><td>Port USB / ładowarka</td><td>5 V</td><td>najwygodniejsze zasilanie na start</td></tr></table>
+<div class="box warn"><b class="t">Uwaga na Li-ion i Li-Po</b>Nie zwieraj, nie przebijaj, nie ładuj bez modułu ładowarki (np. TP4056 z ochroną). Uszkodzone ogniwo może się zapalić i trudno je ugasić.</div>
+
+<h2>5. Łączenie szeregowe i równoległe</h2>
+<svg viewBox="0 0 420 120" width="400"><g stroke="#15231c" stroke-width="3" fill="none"><path d="M10 40 h30 m60 0 h30 m60 0 h30"/><rect x="40" y="30" width="60" height="20" fill="#e6c79a"/><rect x="130" y="30" width="60" height="20" fill="#e6c79a"/><path d="M250 60 h30 v-30 h20 m60 0 h20 v30 h30 M280 60 v30 h20 m60 0 h20 v-30"/><rect x="300" y="20" width="60" height="20" fill="#e6c79a"/><rect x="300" y="80" width="60" height="20" fill="#e6c79a"/></g><text x="110" y="95" fill="#0b4a31" font-size="15" font-weight="700" text-anchor="middle">szeregowo</text><text x="330" y="116" fill="#0b4a31" font-size="15" font-weight="700" text-anchor="middle">równolegle</text></svg>
+<h3>Szeregowo: jeden za drugim</h3>
+<p>Prąd ma tylko <b>jedną drogę</b>, więc przez każdy element płynie <b>ten sam prąd</b>. Napięcie rozkłada się na elementy. Opory się sumują:</p>
+<p class="fx">R = R1 + R2 + R3 + …</p>
+<div class="box ex"><b class="t">Przykład</b>220 Ω + 330 Ω + 1 kΩ = 1550 Ω = 1,55 kΩ.</div>
+<h3>Równolegle: obok siebie</h3>
+<p>Prąd ma <b>kilka dróg</b>. Na każdym elemencie jest <b>to samo napięcie</b>, a prąd się rozdziela. Opór wypadkowy jest <b>zawsze mniejszy niż najmniejszy</b> z rezystorów (więcej dróg = łatwiej płynąć). Dla dwóch rezystorów:</p>
+<p class="fx">R = R1 · R2 / (R1 + R2)</p>
+<p>Ogólnie: 1/R = 1/R1 + 1/R2 + 1/R3 + …</p>
+<div class="box ex"><b class="t">Przykład</b>1 kΩ i 1 kΩ równolegle: 1000 · 1000 / 2000 = <b>500 Ω</b>. Trik: dwa takie same = połowa. Trzy takie same = jedna trzecia.<br>
+1 kΩ i 2,2 kΩ równolegle: 2 200 000 / 3200 = <b>687,5 Ω</b> (mniej niż 1 kΩ, zgadza się).</div>
+<h3>Baterie</h3>
+<ul><li><b>Szeregowo</b>: napięcia się sumują (4 × 1,5 V = 6 V), pojemność ta sama.</li><li><b>Równolegle</b>: napięcie to samo, pojemność się sumuje. Łącz równolegle tylko identyczne, tak samo naładowane ogniwa.</li></ul>
+<h3>Kondensatory (dla porządku)</h3>
+<p>Kondensatory zachowują się <b>odwrotnie</b> niż rezystory: równolegle pojemności się <b>sumują</b>, szeregowo maleją.</p>
+<table><tr><th></th><th>Szeregowo</th><th>Równolegle</th></tr>
+<tr><td>Prąd</td><td>wszędzie taki sam</td><td>dzieli się</td></tr>
+<tr><td>Napięcie</td><td>dzieli się</td><td>wszędzie takie samo</td></tr>
+<tr><td>Rezystory</td><td>sumują się</td><td>wynik mniejszy od najmniejszego</td></tr>
+<tr><td>Kondensatory</td><td>wynik mniejszy od najmniejszego</td><td>sumują się</td></tr></table>
+
+<h2>6. Prawa Kirchhoffa i dzielnik napięcia</h2>
+<h3>I prawo Kirchhoffa (prądowe)</h3>
+<p>Ile prądu <b>wpływa</b> do węzła (punktu połączenia), tyle z niego <b>wypływa</b>. Prąd nie znika i nie powstaje z niczego, jak woda na rozgałęzieniu rur.</p>
+<div class="box ex"><b class="t">Przykład</b>Do węzła wpływa 100 mA. Jedna gałąź bierze 30 mA, druga 45 mA. Trzecia musi brać 100 − 30 − 45 = <b>25 mA</b>.</div>
+<h3>II prawo Kirchhoffa (napięciowe)</h3>
+<p>Idąc dookoła dowolnej zamkniętej pętli, suma napięć wynosi zero. Mówiąc prościej: <b>napięcie źródła rozkłada się na elementy w pętli</b>, i nic nie zostaje.</p>
+<div class="box ex"><b class="t">Przykład</b>Bateria 9 V, w szeregu rezystor i LED. Jeśli na LED jest 2 V, to na rezystorze musi być 9 − 2 = <b>7 V</b>. Właśnie z tego liczymy rezystor do LED (rozdział 9).</div>
+<h3>Dzielnik napięcia</h3>
+<div class="two keep"><div><svg viewBox="0 0 260 200" width="220"><g stroke="#15231c" stroke-width="3" fill="none"><path d="M60 10 v30 m0 50 v30 m0 50 v20"/><path d="M60 120 h120"/><rect x="48" y="40" width="24" height="50" fill="#e6c79a"/><rect x="48" y="130" width="24" height="40" fill="#e6c79a"/><path d="M40 190 h40"/></g><text x="72" y="22" fill="#15231c" font-size="15">Uwe</text><text x="84" y="70" fill="#0b4a31" font-size="16" font-weight="700">R1</text><text x="84" y="155" fill="#0b4a31" font-size="16" font-weight="700">R2</text><text x="186" y="125" fill="#15231c" font-size="15">Uwy</text><text x="90" y="196" fill="#4a5d53" font-size="13">masa</text></svg></div>
+<div><p>Dwa rezystory w szeregu dzielą napięcie w proporcji swoich oporów. Napięcie na dolnym (R2, do masy):</p><p class="fx">Uwy = Uwe · R2 / (R1 + R2)</p><p>Dwa jednakowe rezystory → dokładnie połowa napięcia.</p></div></div>
+<div class="box ex"><b class="t">Przykład: z 5 V na 3,3 V</b>R1 = 1 kΩ, R2 = 2 kΩ. Uwy = 5 · 2 / 3 = <b>3,33 V</b>. Tak można bezpiecznie podać sygnał 5 V na wejście układu 3,3 V.</div>
+<div class="box ex"><b class="t">Przykład: pomiar baterii</b>Chcesz zmierzyć mikrokontrolerem (wejście max 3,3 V) napięcie akumulatora 12 V. R1 = 30 kΩ, R2 = 10 kΩ → 12 · 10 / 40 = 3 V. Program mnoży wynik × 4.</div>
+<div class="box warn"><b class="t">Dzielnik nie jest zasilaczem</b>Dzielnik działa dobrze tylko wtedy, gdy z jego wyjścia prawie nie pobierasz prądu (wejście mikrokontrolera, pomiar). Gdy podłączysz silnik albo moduł, napięcie „siądzie”. Do zasilania służy stabilizator (rozdział 11).</div>
+<p><b>Potencjometr</b> to dzielnik napięcia z suwakiem: obracasz gałkę i zmieniasz proporcję R1 do R2. Tak działa gałka głośności albo odczyt pozycji w Arduino.</p>
+
+<h2>7. Rezystory w praktyce</h2>
+<h3>Kod kolorów (rezystory 4-paskowe)</h3>
+<p>Pierwsze dwa paski to <b>cyfry</b>, trzeci to <b>liczba zer</b> (mnożnik), czwarty (zwykle złoty) to <b>tolerancja</b>. Ustaw rezystor tak, żeby złoty pasek był po prawej, i czytaj od lewej.</p>
+<table><tr><th>Kolor</th><th>Cyfra / liczba zer</th><th>Kolor</th><th>Cyfra / liczba zer</th></tr>
+<tr><td><span class="sw" style="background:#111"></span>czarny</td><td>0</td><td><span class="sw" style="background:#1fa64a"></span>zielony</td><td>5</td></tr>
+<tr><td><span class="sw" style="background:#7a4a1f"></span>brązowy</td><td>1</td><td><span class="sw" style="background:#2a63d9"></span>niebieski</td><td>6</td></tr>
+<tr><td><span class="sw" style="background:#d42b2b"></span>czerwony</td><td>2</td><td><span class="sw" style="background:#8b3fd1"></span>fioletowy</td><td>7</td></tr>
+<tr><td><span class="sw" style="background:#ff8a1f"></span>pomarańczowy</td><td>3</td><td><span class="sw" style="background:#8c8c8c"></span>szary</td><td>8</td></tr>
+<tr><td><span class="sw" style="background:#ffe12e"></span>żółty</td><td>4</td><td><span class="sw" style="background:#fafafa"></span>biały</td><td>9</td></tr></table>
+<p>Złoty jako 3. pasek = mnożnik ×0,1. Tolerancja: złoty ±5%, srebrny ±10%, brązowy ±1%.</p>
+<p><b>Jak zapamiętać:</b> czarny i brązowy na początek (ciemne = małe cyfry), potem kolory tęczy po kolei (czerwony, pomarańczowy, żółty, zielony, niebieski, fioletowy), na końcu szary i biały (jasne = duże cyfry).</p>
+<svg viewBox="0 0 320 80" width="300"><line x1="0" y1="40" x2="320" y2="40" stroke="#999" stroke-width="6"/><rect x="70" y="14" width="180" height="52" rx="22" fill="#e6c79a"/><rect x="100" y="14" width="16" height="52" fill="#d42b2b"/><rect x="130" y="14" width="16" height="52" fill="#d42b2b"/><rect x="160" y="14" width="16" height="52" fill="#7a4a1f"/><rect x="210" y="14" width="14" height="52" fill="#c9a227"/></svg>
+<div class="box ex"><b class="t">Przykłady</b>
+czerwony-czerwony-brązowy = 2, 2, jedno zero = <b>220 Ω</b> (obrazek wyżej)<br>
+brązowy-czarny-pomarańczowy = 1, 0, trzy zera = <b>10 000 Ω = 10 kΩ</b><br>
+żółty-fioletowy-czerwony = 4, 7, dwa zera = <b>4700 Ω = 4,7 kΩ</b><br>
+brązowy-czarny-czarny = 1, 0, zero zer = <b>10 Ω</b></div>
+<p>Rezystory 5-paskowe (precyzyjne, ±1%) mają <b>trzy</b> cyfry, potem mnożnik i tolerancję. W razie wątpliwości po prostu <b>zmierz multimetrem</b>: to najszybsze.</p>
+<h3>Rezystory SMD</h3>
+<p>Na małych rezystorach do montażu powierzchniowego jest kod z trzech cyfr: dwie pierwsze to liczba, trzecia to liczba zer. <b>103</b> = 10 + 000 = 10 kΩ. <b>472</b> = 4,7 kΩ. <b>221</b> = 220 Ω. <b>4R7</b> = 4,7 Ω. Kod 4-cyfrowy (np. 1002) działa tak samo, tylko z trzema cyframi: 100 + 00 = 10 kΩ. Najmniejsze SMD (0402) nie mają żadnego napisu.</p>
+<p>Rozmiary SMD: <b>1206</b>, <b>0805</b>, <b>0603</b>, <b>0402</b> (w setnych cala: 0805 = 0,08 × 0,05 cala, ok. 2 × 1,25 mm). Do ręcznego lutowania na początek: <b>0805</b> albo 1206.</p>
+<h3>Szereg E12: jakie wartości istnieją</h3>
+<p>Rezystorów nie produkuje się w dowolnych wartościach, tylko w szeregach. Najpopularniejszy E12 (±10%) to: <b>10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82</b>, razy 1, 10, 100, 1000… Gdy wyliczysz 300 Ω, bierzesz najbliższy większy (dla bezpieczeństwa): 330 Ω.</p>
+<h3>Rezystor pull-up i pull-down</h3>
+<p>Wejście mikrokontrolera, które nie jest do niczego podłączone, „wisi w powietrzu” i czyta losowo 0 albo 1, bo łapie zakłócenia. Rozwiązanie: rezystor ok. <b>10 kΩ</b> od wejścia do plusa (<b>pull-up</b>). Przycisk zwiera wejście do masy. Puszczony → wejście = 1, wciśnięty → 0. <b>Pull-down</b> działa odwrotnie (rezystor do masy, przycisk do plusa). Większość mikrokontrolerów ma wbudowane pull-upy, które włącza się w programie.</p>
+<h3>Jak wybrać rezystor: krótka lista</h3>
+<ol><li>Wartość z obliczeń (prawo Ohma) → najbliższa z szeregu.</li><li>Moc: P = I² · R, wybierz z zapasem 2×.</li><li>Obudowa: przewlekany do płytki stykowej, SMD 0805 na własne PCB.</li></ol>
+
+<h2>8. Kondensatory</h2>
+<p>Kondensator to dwie przewodzące okładki oddzielone izolatorem. Gromadzi ładunek elektryczny, jak <b>mały zbiorniczek</b> albo sprężyna. Ładuje się i rozładowuje bardzo szybko.</p>
+<h3>Parametry</h3>
+<ul><li><b>Pojemność</b> w faradach (F). W praktyce: pF (piko), nF (nano), µF (mikro).</li><li><b>Napięcie maksymalne</b>, np. 16 V, 25 V, 50 V. Pracuj max ok. 80% tej wartości. Przekroczenie = uszkodzenie, czasem z hukiem.</li><li><b>Biegunowość</b>: niektóre mają plus i minus.</li></ul>
+<h3>Rodzaje</h3>
+<table><tr><th>Typ</th><th>Pojemność</th><th>Biegunowość</th><th>Do czego</th></tr>
+<tr><td>Ceramiczny (MLCC)</td><td>1 pF – 22 µF</td><td>nie</td><td>odsprzęganie, filtry, wszędzie</td></tr>
+<tr><td>Elektrolityczny aluminiowy</td><td>1 µF – 10 000 µF</td><td><b>tak</b> (pasek = minus, krótsza nóżka = minus)</td><td>zasilanie, magazyn energii</td></tr>
+<tr><td>Tantalowy</td><td>0,1 – 470 µF</td><td><b>tak</b> (pasek = <b>plus</b>!)</td><td>zasilanie w małych układach</td></tr>
+<tr><td>Foliowy</td><td>1 nF – 10 µF</td><td>nie</td><td>audio, precyzyjne filtry</td></tr></table>
+<div class="box warn"><b class="t">Biegunowość!</b>Kondensator elektrolityczny podłączony odwrotnie nagrzewa się, puchnie i może wybuchnąć. Zawsze sprawdź, gdzie jest minus.</div>
+<h3>Kod na kondensatorach ceramicznych</h3>
+<p>Tak jak przy rezystorach SMD, ale wynik jest w <b>pikofaradach</b>: <b>104</b> = 10 + 0000 pF = 100 000 pF = <b>100 nF</b> = 0,1 µF. <b>103</b> = 10 nF. <b>105</b> = 1 µF. <b>22</b> = 22 pF.</p>
+<h3>Do czego są kondensatory</h3>
+<ol>
+<li><b>Odsprzęganie (decoupling).</b> Najważniejsze dla Ciebie! Układ scalony pobiera prąd skokami. Przewody zasilające nie nadążają. Kondensator <b>100 nF</b> postawiony <b>tuż przy</b> pinie zasilania (między VCC a GND) działa jak lokalny magazynek, który wygładza te skoki. Zasada: <b>każdy układ scalony dostaje swój 100 nF</b>, a przy wejściu zasilania płytki dodatkowo kilka-kilkanaście µF.</li>
+<li><b>Filtrowanie zasilania.</b> Duży elektrolit (np. 100–470 µF) wygładza napięcie z zasilacza albo przy silnikach.</li>
+<li><b>Opóźnienie i czas.</b> Kondensator ładowany przez rezystor potrzebuje czasu (stała czasowa RC).</li>
+<li><b>Blokowanie prądu stałego.</b> Kondensator przepuszcza zmiany (sygnał audio), a blokuje stałe napięcie.</li>
+</ol>
+<h3>Stała czasowa RC</h3>
+<p class="fx">τ = R · C</p>
+<p>Po czasie τ kondensator jest naładowany w ok. 63%, a po <b>5τ</b> praktycznie w 100%. Przykład: R = 10 kΩ, C = 100 µF → τ = 10 000 · 0,0001 = <b>1 s</b>. Pełne naładowanie ≈ 5 s.</p>
+<h3>Cewki (w skrócie)</h3>
+<p>Cewka (L, w henrach H) to drut nawinięty w zwoje. Magazynuje energię w polu magnetycznym i „nie lubi” zmian prądu. Spotkasz ją w przetwornicach, filtrach i… w każdym silniku i przekaźniku. Ważne: gdy nagle przerwiesz prąd cewki, powstaje <b>wysoka szpilka napięcia</b>. Dlatego przy silnikach i przekaźnikach stawiamy diodę (rozdział 9).</p>
+
+<h2>9. Diody i diody LED</h2>
+<h3>Dioda: zawór jednokierunkowy</h3>
+<p>Dioda przepuszcza prąd tylko w jedną stronę: od <b>anody (A, +)</b> do <b>katody (K, −)</b>. Na obudowie katoda jest oznaczona <b>paskiem</b>. Na symbolu strzałka pokazuje kierunek przepływu prądu, a kreska to katoda.</p>
+<p>Gdy dioda przewodzi, „zabiera” stałe napięcie, tzw. <b>spadek napięcia przewodzenia (Uf, ang. V<sub>F</sub>)</b>:</p>
+<table><tr><th>Rodzaj diody</th><th>Uf</th><th>Do czego</th></tr>
+<tr><td>Prostownicza krzemowa (1N4007, 1N4148)</td><td>ok. 0,7 V</td><td>prostowanie, ochrona, dioda gasząca</td></tr>
+<tr><td>Schottky (1N5819, SS34)</td><td>ok. 0,2–0,4 V</td><td>zasilanie, mniej strat, szybka</td></tr>
+<tr><td>Zenera</td><td>przewodzi „wstecz” przy ustalonym napięciu, np. 5,1 V</td><td>proste ograniczanie/ustalanie napięcia</td></tr>
+<tr><td>LED</td><td>1,8–3,3 V zależnie od koloru</td><td>świecenie</td></tr></table>
+<h3>Typowe zastosowania</h3>
+<ul>
+<li><b>Ochrona przed odwrotnym podłączeniem</b>: dioda w szereg z zasilaniem. Gdy ktoś odwrotnie włoży baterię, prąd nie popłynie. Kosztem jest spadek 0,3–0,7 V.</li>
+<li><b>Dioda gasząca (flyback)</b>: równolegle do cewki przekaźnika albo silnika, w kierunku zaporowym (katoda do plusa). Zjada szpilkę napięcia przy wyłączaniu, która zabiłaby tranzystor.</li>
+<li><b>Prostownik</b>: zamiana AC na DC (w zasilaczach).</li>
+</ul>
+<h3>Dioda LED zawsze z rezystorem</h3>
+<svg viewBox="0 0 360 120" width="340"><g stroke="#15231c" stroke-width="3" fill="none"><path d="M20 30 h50 m70 0 h60 m40 0 h70 v80 h-290 z"/><rect x="70" y="20" width="70" height="20" fill="#e6c79a"/><path d="M200 15 v30 l30 -15 z" fill="#ff4f6d"/><path d="M230 15 v30"/></g><text x="105" y="62" fill="#0b4a31" font-size="15" font-weight="700" text-anchor="middle">R</text><text x="215" y="66" fill="#0b4a31" font-size="15" font-weight="700" text-anchor="middle">LED</text><text x="160" y="100" fill="#15231c" font-size="14" text-anchor="middle">+ zasilanie … masa −</text></svg>
+<p>LED nie ogranicza sama prądu. Podłączona wprost do baterii pobierze tyle prądu, ile da bateria, i spali się. <b>Rezystor szeregowy jest obowiązkowy.</b> Liczymy go z II prawa Kirchhoffa i prawa Ohma:</p>
+<p class="fx">R = (Uzas − Uf) / I</p>
+<table><tr><th>Kolor LED</th><th>Uf typowo</th></tr><tr><td>czerwona</td><td>1,8–2,0 V</td></tr><tr><td>żółta / pomarańczowa</td><td>2,0–2,1 V</td></tr><tr><td>zielona (stara, żółtawa)</td><td>2,1–2,2 V</td></tr><tr><td>zielona jasna / niebieska / biała</td><td>3,0–3,3 V</td></tr></table>
+<div class="box ex"><b class="t">Przykład krok po kroku</b>Czerwona LED (Uf = 2 V), zasilanie 5 V, chcemy 10 mA.<br>1. Na rezystorze ma zostać 5 − 2 = 3 V.<br>2. R = 3 V / 0,01 A = 300 Ω.<br>3. Najbliższa większa wartość z szeregu: <b>330 Ω</b>.<br>4. Moc: P = 3 V · 0,01 A = 0,03 W. Zwykły rezystor 0,25 W wystarczy z zapasem.</div>
+<p>Rozpoznawanie nóżek LED: <b>dłuższa nóżka = anoda (+)</b>. Obudowa ma ścięty brzeg po stronie katody (−). Nowoczesne LED-y świecą dobrze już przy 2–5 mA, więc nie musisz dawać 20 mA.</p>
+
+<h2>10. Tranzystory: BJT i MOSFET</h2>
+<p>Na tym etapie traktuj tranzystor jako <b>elektroniczny przełącznik</b>: małym prądem (albo napięciem) włączasz duży prąd. Pin Arduino da max ok. 20–40 mA, a silnik potrzebuje 500 mA. Między nimi stawiasz tranzystor.</p>
+<h3>Tranzystor bipolarny (BJT), typ NPN</h3>
+<svg viewBox="0 0 300 200" width="270"><g stroke="#15231c" stroke-width="3" fill="none"><path d="M200 10 v30 m0 40 v20"/><rect x="186" y="40" width="28" height="40" fill="#e6c79a"/><path d="M20 140 h50 m50 0 h40"/><rect x="70" y="130" width="50" height="20" fill="#e6c79a"/><path d="M160 115 v50 M160 130 l40 -30 M160 150 l40 30 v10"/><path d="M188 172 l12 8 l-3 -14" fill="#15231c"/><path d="M180 195 h40"/></g><text x="220" y="64" fill="#0b4a31" font-size="14" font-weight="700">obciążenie</text><text x="95" y="172" fill="#0b4a31" font-size="14" font-weight="700" text-anchor="middle">Rb</text><text x="8" y="132" fill="#15231c" font-size="13">pin</text><text x="208" y="108" fill="#15231c" font-size="13">C</text><text x="140" y="128" fill="#15231c" font-size="13">B</text><text x="226" y="192" fill="#15231c" font-size="13">E → masa</text><text x="200" y="8" fill="#15231c" font-size="12">+V</text></svg>
+<p>Nóżki: <b>baza (B)</b>, <b>kolektor (C)</b>, <b>emiter (E)</b>. Gdy w bazę wpłynie mały prąd (od bazy do emitera), otwiera się droga kolektor → emiter dla prądu nawet 100 razy większego. Ten mnożnik nazywa się wzmocnieniem (β albo h<sub>FE</sub>), zwykle 100–300.</p>
+<ul><li>Obciążenie (silnik, przekaźnik, LED-y) stawiasz między <b>plusem zasilania</b> a <b>kolektorem</b>.</li><li>Emiter idzie do <b>masy</b>.</li><li>Między pinem a bazą zawsze <b>rezystor</b> (Rb), typowo 1 kΩ.</li><li>Popularne: BC547, BC337, 2N2222 (do ok. 100–800 mA).</li></ul>
+<div class="box ex"><b class="t">Liczymy rezystor bazy</b>Silnik pobiera 200 mA, β = 100. Potrzebny prąd bazy: 200/100 = 2 mA. Dla pewnego nasycenia dajemy 3–5× więcej, np. 6 mA. Pin 5 V, baza zabiera 0,7 V: Rb = (5 − 0,7) / 0,006 ≈ 717 Ω → bierzemy <b>680 Ω</b>.</div>
+<h3>MOSFET z kanałem N</h3>
+<p>Nóżki: <b>bramka (G)</b>, <b>dren (D)</b>, <b>źródło (S)</b>. Steruje się go <b>napięciem</b> na bramce. Bramka jest odizolowana, więc w stanie ustalonym nie pobiera prądu. MOSFET-y mają bardzo mały opór w stanie włączonym (R<sub>DS(on)</sub>, np. 0,02 Ω), więc nawet przy kilku amperach prawie się nie grzeją.</p>
+<ul><li>Szukaj tranzystorów <b>„logic level”</b>, które w pełni się otwierają przy 3,3–5 V na bramce (np. IRLZ44N, AO3400, IRLML6244). Zwykłe (IRF540N) potrzebują ok. 10 V.</li><li>Rezystor ok. 100 Ω między pinem a bramką (ogranicza prąd ładowania bramki) i 100 kΩ od bramki do masy (żeby tranzystor był wyłączony, gdy pin „wisi”, np. przy starcie).</li><li>Obciążenie między plusem a drenem, źródło do masy.</li></ul>
+<h3>Kiedy który</h3>
+<table><tr><th></th><th>BJT (NPN)</th><th>MOSFET (N, logic level)</th></tr>
+<tr><td>Sterowanie</td><td>prądem bazy (potrzebny rezystor)</td><td>napięciem bramki</td></tr>
+<tr><td>Prądy</td><td>do ok. 0,5–1 A</td><td>od mA do dziesiątek A</td></tr>
+<tr><td>Straty</td><td>ok. 0,2 V spadku C-E</td><td>bardzo małe</td></tr>
+<tr><td>Cena / prostota</td><td>tani, prosty</td><td>tani, trzeba uważać na „logic level”</td></tr></table>
+<div class="box warn"><b class="t">Nie zapomnij diody gaszącej</b>Silnik, przekaźnik, elektrozawór, czyli wszystko z cewką, sterowane tranzystorem musi mieć diodę (np. 1N4007 albo Schottky) równolegle do obciążenia, katodą do plusa.</div>
+
+<h2>11. Zasilanie</h2>
+<p>Układy cyfrowe potrzebują <b>stałego, czystego napięcia</b>: najczęściej 5 V albo 3,3 V. Baterie i zasilacze dają różne napięcia, które w dodatku się zmieniają. Między nimi stawiamy stabilizator.</p>
+<h3>Stabilizator liniowy</h3>
+<p>Przykłady: <b>7805</b> (5 V), <b>AMS1117-3.3</b> (3,3 V), <b>MCP1700</b>, <b>LM1117</b>. Prosty: wejście, masa, wyjście + dwa kondensatory (dokładnie jakie, mówi datasheet). Działa jak automatyczny „rezystor”, który zjada nadmiar napięcia i <b>zamienia go w ciepło</b>:</p>
+<p class="fx">P<sub>strat</sub> = (Uwe − Uwy) · I</p>
+<div class="box ex"><b class="t">Przykład</b>12 V → 5 V przy 0,5 A: (12 − 5) · 0,5 = <b>3,5 W ciepła</b>. To dużo, 7805 bez radiatora się przegrzeje. Sprawność: 5/12 ≈ 42%.<br>
+Ten sam stabilizator przy 7 V → 5 V i 0,1 A: (7 − 5) · 0,1 = 0,2 W. Spokojnie.</div>
+<p><b>Dropout</b> to minimalna nadwyżka napięcia, jakiej stabilizator potrzebuje. 7805 potrzebuje ok. 2 V (czyli min. 7 V na wejściu), AMS1117 ok. 1,1 V. <b>LDO</b> (low dropout) to stabilizatory z dropoutem rzędu 0,1–0,3 V, przydatne przy bateriach.</p>
+<h3>Przetwornica impulsowa</h3>
+<p>Przetwornica bardzo szybko włącza i wyłącza prąd i magazynuje energię w cewce. Ma sprawność <b>85–95%</b>, więc prawie się nie grzeje.</p>
+<ul><li><b>Buck (step-down)</b>: obniża napięcie, np. 12 V → 5 V.</li><li><b>Boost (step-up)</b>: podwyższa, np. 3,7 V z akumulatora → 5 V.</li><li><b>Buck-boost</b>: jedno i drugie.</li></ul>
+<p>Wada: jest bardziej skomplikowana, „szumi” (zakłócenia) i wymaga starannego layoutu na PCB. Na początek kupuj gotowe <b>moduły przetwornic</b> (np. z układem MP1584 albo MT3608) i wpinaj je jak klocek.</p>
+<h3>Typowe źródła zasilania w projektach</h3>
+<table><tr><th>Źródło</th><th>Co dalej</th></tr>
+<tr><td>USB 5 V</td><td>układy 5 V bezpośrednio; dla 3,3 V: LDO, np. AMS1117-3.3</td></tr>
+<tr><td>Zasilacz 9–12 V</td><td>przetwornica buck na 5 V (albo liniowy przy małym prądzie)</td></tr>
+<tr><td>Akumulator Li-ion 3,7 V</td><td>moduł ładowania (TP4056 z ochroną) + LDO 3,3 V albo boost 5 V</td></tr>
+<tr><td>3 × AA (4,5 V)</td><td>LDO 3,3 V</td></tr></table>
+<div class="box tip"><b class="t">Złota zasada na własną płytkę</b>Przy wejściu zasilania: bezpiecznik albo bezpiecznik polimerowy, dioda (lub MOSFET) przed odwrotnym podłączeniem, kondensator elektrolityczny. Przy stabilizatorze: kondensatory z datasheetu. Przy każdym układzie: 100 nF.</div>
+
+<h2>12. Schematy i symbole</h2>
+<p>Schemat to „mapa połączeń”. Nie pokazuje, jak elementy wyglądają ani gdzie leżą. Pokazuje tylko <b>co jest z czym połączone</b>. Od schematu zaczyna się każdy projekt PCB w KiCad.</p>
+<svg viewBox="0 0 640 190" width="600"><g stroke="#15231c" stroke-width="2.5" fill="none">
+<path d="M10 40 h20 m40 0 h20"/><path d="M30 32 h40 v16 h-40 z"/>
+<path d="M130 40 h28 m8 0 h28 M158 26 v28 M166 26 v28"/>
+<path d="M230 40 h28 M258 28 v24 l24 -12 z M282 28 v24 M282 40 h28"/>
+<path d="M350 40 h28 M378 28 v24 l24 -12 z M402 28 v24 M402 40 h28 M384 18 l10 -10 M394 22 l10 -10"/>
+<path d="M480 20 v12 M480 48 v12 M470 32 h20 M474 40 h12 M477 48 h6 M480 32 v0"/>
+<path d="M480 32 v-12"/>
+<path d="M560 20 v18 M548 38 h24 M552 43 h16 M556 48 h8"/>
+<path d="M20 130 h30 M50 112 v36 M50 124 l24 -14 v-10 M50 136 l24 14 v10"/>
+<path d="M130 130 h24 M154 114 v32 M160 114 v32 M160 118 h20 v-14 M160 142 h20 v14 M160 130 h20"/>
+<path d="M240 110 h70 v40 h-70 z"/>
+<path d="M370 130 h20 l22 -12 M412 130 h20"/>
+<circle cx="390" cy="130" r="2.5" fill="#15231c"/><circle cx="412" cy="130" r="2.5" fill="#15231c"/>
+<path d="M490 110 v40 M470 130 h40 M560 110 v40 M540 130 h40"/>
+</g>
+<circle cx="490" cy="130" r="5" fill="#15231c"/>
+<g font-size="12" fill="#0b4a31" font-weight="700" text-anchor="middle">
+<text x="50" y="74">rezystor R</text><text x="162" y="74">kondensator C</text><text x="270" y="74">dioda D</text><text x="390" y="74">LED</text><text x="480" y="74">bateria</text><text x="560" y="74">masa GND</text>
+<text x="50" y="178">tranzystor NPN Q</text><text x="160" y="178">MOSFET N Q</text><text x="275" y="135">U1</text><text x="275" y="178">układ scalony U</text><text x="400" y="178">przełącznik SW</text><text x="490" y="178">połączone</text><text x="560" y="178">bez połączenia</text></g></svg>
+<h3>Oznaczenia (designatory)</h3>
+<table><tr><th>Litera</th><th>Element</th><th>Litera</th><th>Element</th></tr>
+<tr><td>R</td><td>rezystor</td><td>Q</td><td>tranzystor</td></tr>
+<tr><td>C</td><td>kondensator</td><td>U (IC)</td><td>układ scalony</td></tr>
+<tr><td>L</td><td>cewka</td><td>J (P, CN)</td><td>złącze</td></tr>
+<tr><td>D</td><td>dioda, LED</td><td>SW (S)</td><td>przełącznik, przycisk</td></tr>
+<tr><td>F</td><td>bezpiecznik</td><td>Y (X)</td><td>rezonator kwarcowy</td></tr></table>
+<p>Elementy numerujemy po kolei: R1, R2, R3, C1, C2… Przy symbolu pisze się wartość: <i>R1 10k</i>, <i>C3 100n</i>.</p>
+<h3>Zasady czytania</h3>
+<ul>
+<li>Linia = przewód (ścieżka na PCB).</li>
+<li><b>Kropka</b> na skrzyżowaniu linii = połączenie. Skrzyżowanie bez kropki = przewody tylko się krzyżują.</li>
+<li><b>Etykiety sieci</b> (net labels), np. VCC, 3V3, GND, SDA: wszystkie miejsca o tej samej nazwie są połączone, nawet jeśli nie ma między nimi linii.</li>
+<li>Symbol masy i symbol zasilania (strzałka/kreska z napisem +5V) to też etykiety.</li>
+<li>Konwencja: zasilanie u góry, masa na dole, sygnał płynie od lewej do prawej.</li>
+</ul>
+<div class="box tip"><b class="t">Ćwiczenie</b>Otwórz schemat Arduino Uno (jest publicznie w dokumentacji Arduino) i znajdź: stabilizator 5 V, kondensatory odsprzęgające przy mikrokontrolerze, LED „L” z rezystorem na pinie 13, kwarc 16 MHz. Na początku będzie trudno, po tygodniu będziesz to robić w minutę.</div>
+
+<h2>13. Jak czytać datasheet</h2>
+<p>Datasheet (karta katalogowa) to instrukcja obsługi elementu od producenta. Jest po angielsku, ma czasem 100 stron i na początku przeraża. Dobra wiadomość: <b>przy pierwszych projektach potrzebujesz z niej 5 rzeczy</b>.</p>
+<ol>
+<li><b>Pierwsza strona (Features, Description).</b> Co to jest, napięcie zasilania, najważniejsze parametry. Po tej stronie wiesz, czy element w ogóle pasuje.</li>
+<li><b>Pin configuration / Pinout.</b> Która nóżka co robi. Uwaga na widok z góry (top view) i oznaczenie pinu 1 (kropka lub wcięcie na obudowie).</li>
+<li><b>Absolute Maximum Ratings.</b> Granice, po których przekroczeniu element <b>może się zepsuć</b>. To NIE są warunki pracy. Nigdy nie projektuj „na styk” do tych wartości.</li>
+<li><b>Recommended Operating Conditions</b> oraz <b>Electrical Characteristics.</b> Tu masz pracować: zakres napięć, prądy, typowe wartości (min / typ / max).</li>
+<li><b>Typical Application (Application Circuit).</b> Gotowy schemat od producenta, z wartościami kondensatorów i rezystorów. Na początek <b>kopiujesz go 1:1</b>. Często jest też sekcja <b>Layout Guidelines</b>: jak rozmieścić elementy na PCB. Bardzo ważna przy przetwornicach.</li>
+</ol>
+<h3>Przykład: AMS1117-3.3 (stabilizator 3,3 V)</h3>
+<ul><li>Strona 1: wyjście 3,3 V, prąd do 1 A, dropout ok. 1,1 V.</li><li>Pinout (obudowa SOT-223): 1 = GND/ADJ, 2 = wyjście (i duży pad z tyłu też), 3 = wejście.</li><li>Absolute max: wejście 15 V (więc 12 V jest OK, ale pamiętaj o cieple).</li><li>Typical application: kondensator na wejściu i wyjściu, np. 10 µF + 22 µF tantalowe (konkretne wartości zależą od producenta, wierz swojemu datasheetowi).</li></ul>
+<div class="box tip"><b class="t">Gdzie szukać datasheetów</b>Na stronie producenta (Texas Instruments, STMicroelectronics, onsemi, Microchip…), a także w sklepach TME, Mouser, DigiKey, LCSC: przy każdym produkcie jest link do PDF. Wpisz w wyszukiwarkę „nazwa_układu datasheet”.</div>
+<p>Słowniczek najczęstszych angielskich słów z datasheetów znajdziesz w rozdziale 17.</p>
+
+<h2>14. Narzędzia i bezpieczeństwo</h2>
+<h3>Multimetr: twój najlepszy przyjaciel</h3>
+<table><tr><th>Co mierzysz</th><th>Pokrętło</th><th>Sondy</th><th>Jak</th></tr>
+<tr><td>Napięcie stałe</td><td>V⎓ (V z kreską)</td><td>czarna COM, czerwona VΩ</td><td><b>równolegle</b>: przykładasz do dwóch punktów, układ włączony</td></tr>
+<tr><td>Prąd</td><td>A albo mA</td><td>czerwona do gniazda <b>A / mA</b></td><td><b>szeregowo</b>: przerywasz obwód i wpinasz miernik w przerwę</td></tr>
+<tr><td>Opór</td><td>Ω</td><td>COM i VΩ</td><td>układ <b>wyłączony</b>, najlepiej element wyjęty</td></tr>
+<tr><td>Ciągłość (piszczyk)</td><td>symbol głośnika/diody</td><td>COM i VΩ</td><td>układ wyłączony; piszczy = połączone</td></tr></table>
+<div class="box warn"><b class="t">Najczęstszy sposób na zepsucie multimetru</b>Zostawienie czerwonej sondy w gnieździe „A” i przyłożenie jej do baterii, żeby „zmierzyć napięcie”. To zwarcie przez miernik: przepali się bezpiecznik (albo gorzej). Po pomiarze prądu <b>zawsze przełóż sondę z powrotem do VΩ</b>.</div>
+<h3>Płytka stykowa (breadboard)</h3>
+<svg viewBox="0 0 400 150" width="380"><rect x="0" y="0" width="400" height="150" rx="8" fill="#eee9dc" stroke="#999"/><g fill="#3a3a3a"><rect x="24" y="30" width="6" height="6"/><rect x="24" y="44" width="6" height="6"/><rect x="24" y="58" width="6" height="6"/><rect x="24" y="72" width="6" height="6"/><rect x="24" y="86" width="6" height="6"/><rect x="44" y="30" width="6" height="6"/><rect x="44" y="44" width="6" height="6"/><rect x="44" y="58" width="6" height="6"/><rect x="44" y="72" width="6" height="6"/><rect x="44" y="86" width="6" height="6"/><rect x="64" y="30" width="6" height="6"/><rect x="64" y="44" width="6" height="6"/><rect x="64" y="58" width="6" height="6"/><rect x="64" y="72" width="6" height="6"/><rect x="64" y="86" width="6" height="6"/><rect x="84" y="30" width="6" height="6"/><rect x="84" y="44" width="6" height="6"/><rect x="84" y="58" width="6" height="6"/><rect x="84" y="72" width="6" height="6"/><rect x="84" y="86" width="6" height="6"/><rect x="104" y="30" width="6" height="6"/><rect x="104" y="44" width="6" height="6"/><rect x="104" y="58" width="6" height="6"/><rect x="104" y="72" width="6" height="6"/><rect x="104" y="86" width="6" height="6"/><rect x="124" y="30" width="6" height="6"/><rect x="124" y="44" width="6" height="6"/><rect x="124" y="58" width="6" height="6"/><rect x="124" y="72" width="6" height="6"/><rect x="124" y="86" width="6" height="6"/><rect x="144" y="30" width="6" height="6"/><rect x="144" y="44" width="6" height="6"/><rect x="144" y="58" width="6" height="6"/><rect x="144" y="72" width="6" height="6"/><rect x="144" y="86" width="6" height="6"/><rect x="164" y="30" width="6" height="6"/><rect x="164" y="44" width="6" height="6"/><rect x="164" y="58" width="6" height="6"/><rect x="164" y="72" width="6" height="6"/><rect x="164" y="86" width="6" height="6"/><rect x="184" y="30" width="6" height="6"/><rect x="184" y="44" width="6" height="6"/><rect x="184" y="58" width="6" height="6"/><rect x="184" y="72" width="6" height="6"/><rect x="184" y="86" width="6" height="6"/><rect x="204" y="30" width="6" height="6"/><rect x="204" y="44" width="6" height="6"/><rect x="204" y="58" width="6" height="6"/><rect x="204" y="72" width="6" height="6"/><rect x="204" y="86" width="6" height="6"/><rect x="224" y="30" width="6" height="6"/><rect x="224" y="44" width="6" height="6"/><rect x="224" y="58" width="6" height="6"/><rect x="224" y="72" width="6" height="6"/><rect x="224" y="86" width="6" height="6"/><rect x="244" y="30" width="6" height="6"/><rect x="244" y="44" width="6" height="6"/><rect x="244" y="58" width="6" height="6"/><rect x="244" y="72" width="6" height="6"/><rect x="244" y="86" width="6" height="6"/><rect x="264" y="30" width="6" height="6"/><rect x="264" y="44" width="6" height="6"/><rect x="264" y="58" width="6" height="6"/><rect x="264" y="72" width="6" height="6"/><rect x="264" y="86" width="6" height="6"/><rect x="284" y="30" width="6" height="6"/><rect x="284" y="44" width="6" height="6"/><rect x="284" y="58" width="6" height="6"/><rect x="284" y="72" width="6" height="6"/><rect x="284" y="86" width="6" height="6"/><rect x="304" y="30" width="6" height="6"/><rect x="304" y="44" width="6" height="6"/><rect x="304" y="58" width="6" height="6"/><rect x="304" y="72" width="6" height="6"/><rect x="304" y="86" width="6" height="6"/><rect x="324" y="30" width="6" height="6"/><rect x="324" y="44" width="6" height="6"/><rect x="324" y="58" width="6" height="6"/><rect x="324" y="72" width="6" height="6"/><rect x="324" y="86" width="6" height="6"/><rect x="344" y="30" width="6" height="6"/><rect x="344" y="44" width="6" height="6"/><rect x="344" y="58" width="6" height="6"/><rect x="344" y="72" width="6" height="6"/><rect x="344" y="86" width="6" height="6"/><rect x="364" y="30" width="6" height="6"/><rect x="364" y="44" width="6" height="6"/><rect x="364" y="58" width="6" height="6"/><rect x="364" y="72" width="6" height="6"/><rect x="364" y="86" width="6" height="6"/><rect x="24" y="12" width="6" height="6"/><rect x="24" y="132" width="6" height="6"/><rect x="44" y="12" width="6" height="6"/><rect x="44" y="132" width="6" height="6"/><rect x="64" y="12" width="6" height="6"/><rect x="64" y="132" width="6" height="6"/><rect x="84" y="12" width="6" height="6"/><rect x="84" y="132" width="6" height="6"/><rect x="104" y="12" width="6" height="6"/><rect x="104" y="132" width="6" height="6"/><rect x="124" y="12" width="6" height="6"/><rect x="124" y="132" width="6" height="6"/><rect x="144" y="12" width="6" height="6"/><rect x="144" y="132" width="6" height="6"/><rect x="164" y="12" width="6" height="6"/><rect x="164" y="132" width="6" height="6"/><rect x="184" y="12" width="6" height="6"/><rect x="184" y="132" width="6" height="6"/><rect x="204" y="12" width="6" height="6"/><rect x="204" y="132" width="6" height="6"/><rect x="224" y="12" width="6" height="6"/><rect x="224" y="132" width="6" height="6"/><rect x="244" y="12" width="6" height="6"/><rect x="244" y="132" width="6" height="6"/><rect x="264" y="12" width="6" height="6"/><rect x="264" y="132" width="6" height="6"/><rect x="284" y="12" width="6" height="6"/><rect x="284" y="132" width="6" height="6"/><rect x="304" y="12" width="6" height="6"/><rect x="304" y="132" width="6" height="6"/><rect x="324" y="12" width="6" height="6"/><rect x="324" y="132" width="6" height="6"/><rect x="344" y="12" width="6" height="6"/><rect x="344" y="132" width="6" height="6"/><rect x="364" y="12" width="6" height="6"/><rect x="364" y="132" width="6" height="6"/></g><line x1="18" y1="15" x2="382" y2="15" stroke="#d43a55" stroke-width="2"/><line x1="18" y1="135" x2="382" y2="135" stroke="#2f86c9" stroke-width="2"/><rect x="21" y="27" width="12" height="70" fill="none" stroke="#d43a55" stroke-width="3"/><text x="210" y="116" fill="#3a3a3a" font-size="13" text-anchor="middle">kolumna 5 dziurek = jedno połączenie; szyny + i − wzdłuż</text></svg>
+<ul><li>Każda krótka kolumna 5 dziurek jest połączona w środku metalową blaszką.</li><li>Rowek pośrodku rozdziela dwie połówki. Układy scalone wkłada się „okrakiem” nad rowkiem.</li><li>Długie szyny po brzegach (czerwona +, niebieska −) służą do rozprowadzenia zasilania. W niektórych płytkach szyny są przerwane w połowie, sprawdź piszczykiem!</li></ul>
+<h3>Lutowanie krok po kroku</h3>
+<ol>
+<li>Lutownica z regulacją temperatury: ok. <b>320–350 °C</b> dla cyny ołowiowej, 350–380 °C dla bezołowiowej. Grot czysty i pobielony cyną.</li>
+<li>Cyna z topnikiem w środku, średnica 0,5–0,8 mm. Na początek łatwiej lutuje się cyną z ołowiem (Sn60Pb40 / Sn63Pb37).</li>
+<li>Przełóż nóżkę przez otwór, lekko ją rozegnij.</li>
+<li>Przyłóż grot tak, żeby dotykał <b>jednocześnie padu i nóżki</b>. Grzej 1–2 sekundy.</li>
+<li>Przyłóż cynę <b>do padu i nóżki</b>, nie do grota. Ona sama się rozpłynie.</li>
+<li>Odsuń najpierw cynę, potem grot. Całość 3–4 sekundy.</li>
+<li>Obetnij nadmiar nóżki obcinaczkiem.</li>
+</ol>
+<p><b>Dobry lut</b> jest błyszczący, ma kształt wulkanu/stożka i obejmuje cały pad. <b>Zimny lut</b> jest matowy, w kształcie kulki i nie trzyma się dobrze padu: podgrzej go ponownie, dodając odrobinę topnika.</p>
+<h3>Bezpieczeństwo</h3>
+<ul>
+<li><b>Nie pracuj z 230 V</b>, dopóki naprawdę dobrze nie znasz podstaw. Używaj gotowych zasilaczy.</li>
+<li>Akumulatory Li-ion/Li-Po: bez zwarć, bez przebijania, ładowanie tylko przez odpowiedni moduł.</li>
+<li>Grot lutownicy ma ponad 300 °C. Odkładaj lutownicę zawsze na podstawkę.</li>
+<li>Dym z topnika nie jest zdrowy: wietrz pomieszczenie albo używaj pochłaniacza.</li>
+<li>Po pracy z cyną ołowiową myj ręce. Nie jedz przy stanowisku.</li>
+<li>Okulary ochronne przy obcinaniu nóżek (lubią strzelać w oczy).</li>
+</ul>
+
+<h2>15. Ściąga wzorów</h2>
+<table>
+<tr><th>Co</th><th>Wzór</th><th>Zapamiętaj</th></tr>
+<tr><td>Prawo Ohma</td><td><b>U = I · R</b>, I = U/R, R = U/I</td><td>V / kΩ = mA</td></tr>
+<tr><td>Moc</td><td><b>P = U · I</b> = I²·R = U²/R</td><td>V · mA = mW; rezystor zwykły 0,25 W</td></tr>
+<tr><td>Rezystory szeregowo</td><td>R = R1 + R2 + …</td><td>sumują się</td></tr>
+<tr><td>Rezystory równolegle</td><td>R = R1·R2 / (R1+R2)</td><td>2 takie same = połowa</td></tr>
+<tr><td>Kondensatory równolegle</td><td>C = C1 + C2</td><td>odwrotnie niż rezystory</td></tr>
+<tr><td>Dzielnik napięcia</td><td>Uwy = Uwe · R2/(R1+R2)</td><td>nie do zasilania</td></tr>
+<tr><td>Rezystor do LED</td><td>R = (Uzas − Uf) / I</td><td>czerw. 2 V, nieb./biała 3 V; 5–20 mA</td></tr>
+<tr><td>Rezystor bazy BJT</td><td>Rb = (Upin − 0,7) / Ib</td><td>Ib = Ic/β × 3–5</td></tr>
+<tr><td>Stała czasowa</td><td>τ = R · C</td><td>5τ = pełne naładowanie</td></tr>
+<tr><td>Straty stabilizatora liniowego</td><td>P = (Uwe − Uwy) · I</td><td>duża różnica → przetwornica</td></tr>
+<tr><td>Czas pracy na baterii</td><td>t [h] = mAh / mA</td><td>w praktyce ok. 70–80%</td></tr>
+<tr><td>Kirchhoff I</td><td>Σ I wpływających = Σ I wypływających</td><td>prąd nie znika</td></tr>
+<tr><td>Kirchhoff II</td><td>Σ napięć w pętli = 0</td><td>napięcie źródła dzieli się na elementy</td></tr>
+</table>
+<div class="two">
+<table><tr><th>Przedrostek</th><th>Mnożnik</th></tr><tr><td>M</td><td>× 1 000 000</td></tr><tr><td>k</td><td>× 1000</td></tr><tr><td>m</td><td>÷ 1000</td></tr><tr><td>µ (u)</td><td>÷ 1 000 000</td></tr><tr><td>n</td><td>÷ 10⁹</td></tr><tr><td>p</td><td>÷ 10¹²</td></tr></table>
+<table><tr><th>Kolor</th><th>Cyfra</th></tr><tr><td>czarny / brązowy</td><td>0 / 1</td></tr><tr><td>czerwony / pomarańczowy</td><td>2 / 3</td></tr><tr><td>żółty / zielony</td><td>4 / 5</td></tr><tr><td>niebieski / fioletowy</td><td>6 / 7</td></tr><tr><td>szary / biały</td><td>8 / 9</td></tr><tr><td>złoty (4. pasek)</td><td>±5%</td></tr></table>
+</div>
+<p><b>Szereg E12:</b> 10 · 12 · 15 · 18 · 22 · 27 · 33 · 39 · 47 · 56 · 68 · 82 (× 10ⁿ)<br>
+<b>Kody SMD/ceramiczne:</b> 103 = 10 kΩ / 10 nF, 104 = 100 kΩ / 100 nF, 472 = 4,7 kΩ / 4,7 nF<br>
+<b>Standardowe napięcia:</b> 1,5 V (AA), 3,3 V (logika), 3,7 V (Li-ion), 5 V (USB), 9 V, 12 V</p>
+
+<h2>16. 30 zadań</h2>
+<p>Rozwiąż na kartce, potem sprawdź odpowiedzi na następnej stronie. Wynik powyżej 24/30 = jesteś gotowy na krok 2 (KiCad).</p>
+<ol>
+<li>Zamień 0,15 A na mA.</li>
+<li>Zamień 47 000 Ω na kΩ.</li>
+<li>Zamień 0,22 µF na nF.</li>
+<li>Ile to 2k2?</li>
+<li>Bateria 9 V, rezystor 3 kΩ. Jaki prąd płynie?</li>
+<li>Przez rezystor 470 Ω płynie 10 mA. Jakie jest na nim napięcie?</li>
+<li>Przy 5 V płynie 25 mA. Jaki jest opór?</li>
+<li>Silniczek przy 6 V pobiera 300 mA. Jaka jest jego moc?</li>
+<li>Rezystor 47 Ω podłączony do 5 V. Ile wydziela się w nim mocy? Czy zwykły rezystor 0,25 W wytrzyma?</li>
+<li>Akumulator 3000 mAh, układ pobiera 150 mA. Na ile godzin wystarczy (teoretycznie)?</li>
+<li>Opór zastępczy 330 Ω + 470 Ω + 1 kΩ szeregowo.</li>
+<li>Opór zastępczy 10 kΩ i 10 kΩ równolegle.</li>
+<li>Opór zastępczy 100 Ω i 300 Ω równolegle.</li>
+<li>Kondensatory 10 µF i 22 µF równolegle. Ile razem?</li>
+<li>Do węzła wpływa 80 mA, jedną gałęzią wypływa 35 mA. Ile drugą?</li>
+<li>Dzielnik: 12 V, R1 = 10 kΩ, R2 = 2,2 kΩ. Napięcie wyjściowe?</li>
+<li>Dzielnik z dwóch rezystorów 4,7 kΩ zasilany 9 V. Napięcie wyjściowe?</li>
+<li>Odczytaj rezystor: żółty, fioletowy, pomarańczowy, złoty.</li>
+<li>Odczytaj rezystor: brązowy, zielony, czerwony, złoty.</li>
+<li>Jakie kolory ma rezystor 680 Ω?</li>
+<li>Rezystor SMD z napisem 472. Ile ma omów?</li>
+<li>Kondensator ceramiczny z kodem 103. Jaka pojemność w nF?</li>
+<li>R = 47 kΩ, C = 10 µF. Ile wynosi stała czasowa τ? Po jakim czasie kondensator jest praktycznie naładowany?</li>
+<li>Niebieska LED (Uf = 3 V), zasilanie 5 V, prąd 10 mA. Jaki rezystor (obliczony i z szeregu E12)?</li>
+<li>Czerwona LED (Uf = 2 V), zasilanie 12 V, prąd 20 mA. Jaki rezystor i jakiej mocy?</li>
+<li>Dlaczego przy silniku sterowanym tranzystorem stawiamy diodę?</li>
+<li>Pin 3,3 V steruje tranzystorem NPN. Chcesz prąd bazy 2,6 mA. Jaki rezystor bazy?</li>
+<li>Stabilizator liniowy 9 V → 3,3 V, prąd 200 mA. Ile mocy zamienia się w ciepło?</li>
+<li>Jak mierzy się prąd multimetrem, a jak napięcie?</li>
+<li>Która sekcja datasheetu podaje wartości, po których przekroczeniu układ może się zepsuć?</li>
+</ol>
+
+<h2>Odpowiedzi</h2>
+<ol class="ans">
+<li>150 mA</li>
+<li>47 kΩ</li>
+<li>220 nF</li>
+<li>2,2 kΩ = 2200 Ω</li>
+<li>9 / 3 kΩ = 3 mA</li>
+<li>0,01 · 470 = 4,7 V</li>
+<li>5 / 0,025 = 200 Ω</li>
+<li>6 · 0,3 = 1,8 W</li>
+<li>25 / 47 ≈ 0,53 W. Nie wytrzyma, potrzebny min. 1 W (najlepiej 2 W).</li>
+<li>3000 / 150 = 20 h</li>
+<li>1800 Ω = 1,8 kΩ</li>
+<li>5 kΩ</li>
+<li>30 000 / 400 = 75 Ω</li>
+<li>32 µF</li>
+<li>45 mA</li>
+<li>12 · 2,2 / 12,2 ≈ 2,16 V</li>
+<li>4,5 V</li>
+<li>4, 7, 3 zera = 47 kΩ ±5%</li>
+<li>1, 5, 2 zera = 1,5 kΩ ±5%</li>
+<li>niebieski, szary, brązowy (6, 8, jedno zero) + złoty</li>
+<li>4700 Ω = 4,7 kΩ</li>
+<li>10 000 pF = 10 nF</li>
+<li>τ = 47 000 · 0,00001 = 0,47 s; po ok. 5τ ≈ 2,35 s</li>
+<li>(5 − 3) / 0,01 = 200 Ω; z szeregu 220 Ω</li>
+<li>(12 − 2) / 0,02 = 500 Ω → 560 Ω; P = 10 V · 0,02 A = 0,2 W, więc lepiej 0,5 W (zapas 2×)</li>
+<li>Cewka silnika przy wyłączaniu wytwarza szpilkę wysokiego napięcia, która może zniszczyć tranzystor. Dioda ją gasi.</li>
+<li>(3,3 − 0,7) / 0,0026 = 1000 Ω = 1 kΩ</li>
+<li>(9 − 3,3) · 0,2 = 1,14 W</li>
+<li>Prąd szeregowo (w przerwę obwodu, sonda w gnieździe A/mA). Napięcie równolegle (do dwóch punktów, sonda w VΩ).</li>
+<li>Absolute Maximum Ratings</li>
+</ol>
+
+<h2>17. Słowniczek polsko-angielski</h2>
+<p>Prawie cała dokumentacja, fora i filmy są po angielsku. Te słowa wystarczą, żeby czytać datasheety i schematy.</p>
+<div class="two">
+<table><tr><th>Polski</th><th>Angielski</th></tr>
+<tr><td>napięcie</td><td>voltage</td></tr><tr><td>prąd</td><td>current</td></tr><tr><td>opór, rezystancja</td><td>resistance</td></tr><tr><td>rezystor</td><td>resistor</td></tr><tr><td>kondensator</td><td>capacitor</td></tr><tr><td>pojemność</td><td>capacitance</td></tr><tr><td>cewka, dławik</td><td>inductor, choke</td></tr><tr><td>dioda</td><td>diode</td></tr><tr><td>tranzystor</td><td>transistor</td></tr><tr><td>układ scalony</td><td>IC (integrated circuit)</td></tr><tr><td>masa</td><td>ground (GND)</td></tr><tr><td>zasilanie</td><td>power supply</td></tr><tr><td>stabilizator</td><td>voltage regulator, LDO</td></tr><tr><td>przetwornica</td><td>switching regulator, DC-DC converter</td></tr><tr><td>moc</td><td>power</td></tr><tr><td>obudowa</td><td>package</td></tr><tr><td>wyprowadzenie, nóżka</td><td>pin, lead</td></tr><tr><td>płytka drukowana</td><td>PCB (printed circuit board)</td></tr></table>
+<table><tr><th>Polski</th><th>Angielski</th></tr>
+<tr><td>ścieżka</td><td>trace, track</td></tr><tr><td>pole lutownicze</td><td>pad</td></tr><tr><td>przelotka</td><td>via</td></tr><tr><td>montaż przewlekany</td><td>THT (through-hole)</td></tr><tr><td>montaż powierzchniowy</td><td>SMD / SMT</td></tr><tr><td>lut, lutowanie</td><td>solder, soldering</td></tr><tr><td>topnik</td><td>flux</td></tr><tr><td>zwarcie</td><td>short circuit</td></tr><tr><td>spadek napięcia przewodzenia</td><td>forward voltage (V<sub>F</sub>)</td></tr><tr><td>wartości graniczne</td><td>absolute maximum ratings</td></tr><tr><td>zalecane warunki pracy</td><td>recommended operating conditions</td></tr><tr><td>układ aplikacyjny</td><td>typical application</td></tr><tr><td>tolerancja</td><td>tolerance</td></tr><tr><td>odsprzęganie</td><td>decoupling, bypass</td></tr><tr><td>wejście / wyjście</td><td>input / output (I/O)</td></tr><tr><td>płytka stykowa</td><td>breadboard</td></tr><tr><td>bezpiecznik</td><td>fuse</td></tr><tr><td>przekaźnik</td><td>relay</td></tr></table>
+</div>
+
+<h2>18. Co czytać i oglądać dalej</h2>
+<p>Kolejność od najłatwiejszego. Wszystkie linki sprawdzone w grudniu 2026.</p>
+<h3>Po polsku</h3>
+<ul>
+<li><b>Forbot: kursy elektroniki i lutowania</b>, najlepszy darmowy start po polsku, z zestawami do kupienia: <a href="https://forbot.pl/blog">forbot.pl/blog</a> (szukaj „Kurs elektroniki” poziom I i II oraz „Kurs lutowania”)</li>
+<li><b>Zintegrowana Platforma Edukacyjna</b>, e-materiały do szkół zawodowych (elektronika, elektrotechnika): <a href="https://zpe.gov.pl">zpe.gov.pl</a></li>
+<li><b>Wikipedia: prawo Ohma</b>: <a href="https://pl.wikipedia.org/wiki/Prawo_Ohma">pl.wikipedia.org/wiki/Prawo_Ohma</a></li>
+<li><b>Wikipedia: prawa Kirchhoffa</b>: <a href="https://pl.wikipedia.org/wiki/Prawa_Kirchhoffa">pl.wikipedia.org/wiki/Prawa_Kirchhoffa</a></li>
+<li><b>Forum Elektroda</b>, gdzie zadasz pytanie po polsku: <a href="https://www.elektroda.pl">elektroda.pl</a></li>
+<li>Książki: <i>Elektronika dla każdego</i> (Kybett, Boysen, Helion), z samosprawdzającymi pytaniami; <i>Elektronika. Od praktyki do teorii</i> (Charles Platt, Helion), polskie wydanie <i>Make: Electronics</i>; <i>Sztuka elektroniki</i> (Horowitz, Hill), jako encyklopedia na później.</li>
+</ul>
+<h3>Po angielsku: krótkie tutoriale SparkFun (bardzo przystępne)</h3>
+<ul>
+<li>Czym jest elektryczność: <a href="https://learn.sparkfun.com/tutorials/what-is-electricity">learn.sparkfun.com/tutorials/what-is-electricity</a></li>
+<li>Napięcie, prąd, opór i prawo Ohma: <a href="https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law">…/voltage-current-resistance-and-ohms-law</a></li>
+<li>Moc: <a href="https://learn.sparkfun.com/tutorials/electric-power">…/electric-power</a></li>
+<li>Szeregowo i równolegle: <a href="https://learn.sparkfun.com/tutorials/series-and-parallel-circuits">…/series-and-parallel-circuits</a></li>
+<li>Dzielnik napięcia: <a href="https://learn.sparkfun.com/tutorials/voltage-dividers">…/voltage-dividers</a></li>
+<li>Rezystory: <a href="https://learn.sparkfun.com/tutorials/resistors">…/resistors</a></li>
+<li>Kondensatory: <a href="https://learn.sparkfun.com/tutorials/capacitors">…/capacitors</a></li>
+<li>Diody: <a href="https://learn.sparkfun.com/tutorials/diodes">…/diodes</a> · LED: <a href="https://learn.sparkfun.com/tutorials/light-emitting-diodes-leds">…/light-emitting-diodes-leds</a></li>
+<li>Tranzystory: <a href="https://learn.sparkfun.com/tutorials/transistors">…/transistors</a></li>
+<li>Pull-up: <a href="https://learn.sparkfun.com/tutorials/pull-up-resistors">…/pull-up-resistors</a></li>
+<li>Czytanie schematów: <a href="https://learn.sparkfun.com/tutorials/how-to-read-a-schematic">…/how-to-read-a-schematic</a></li>
+<li>Multimetr: <a href="https://learn.sparkfun.com/tutorials/how-to-use-a-multimeter">…/how-to-use-a-multimeter</a></li>
+<li>Płytka stykowa: <a href="https://learn.sparkfun.com/tutorials/how-to-use-a-breadboard">…/how-to-use-a-breadboard</a></li>
+<li>Lutowanie: <a href="https://learn.sparkfun.com/tutorials/how-to-solder-through-hole-soldering">…/how-to-solder-through-hole-soldering</a></li>
+</ul>
+<h3>Po angielsku: dłuższe źródła</h3>
+<ul>
+<li><b>All About Circuits</b>, darmowy podręcznik (prąd stały): <a href="https://www.allaboutcircuits.com/textbook/direct-current/">allaboutcircuits.com/textbook/direct-current</a>, półprzewodniki: <a href="https://www.allaboutcircuits.com/textbook/semiconductors/">…/textbook/semiconductors</a></li>
+<li><b>Khan Academy</b>, elektrotechnika z filmami: <a href="https://www.khanacademy.org/science/electrical-engineering">khanacademy.org/science/electrical-engineering</a></li>
+<li><b>Adafruit</b>, multimetry: <a href="https://learn.adafruit.com/multimeters">learn.adafruit.com/multimeters</a></li>
+</ul>
+<h3>Symulatory w przeglądarce (za darmo)</h3>
+<ul>
+<li><b>Falstad Circuit Simulator</b>, gdzie widać płynący prąd: <a href="https://www.falstad.com/circuit/">falstad.com/circuit</a></li>
+<li><b>Tinkercad Circuits</b>, z wirtualną płytką stykową i Arduino: <a href="https://www.tinkercad.com/circuits">tinkercad.com/circuits</a></li>
+</ul>
+<h3>YouTube</h3>
+<ul>
+<li><b>Afrotechmods</b>, krótkie filmy o każdym elemencie: <a href="https://www.youtube.com/@Afrotechmods">youtube.com/@Afrotechmods</a></li>
+<li><b>GreatScott!</b>, projekty i „Electronic Basics”: <a href="https://www.youtube.com/@greatscottlab">youtube.com/@greatscottlab</a></li>
+<li><b>EEVblog</b>, multimetry, zasilanie, praktyka: <a href="https://www.youtube.com/@eevblog">youtube.com/@eevblog</a></li>
+<li><b>Ben Eater</b>, gdy złapiesz bakcyla (komputer na płytkach stykowych): <a href="https://www.youtube.com/@BenEater">youtube.com/@BenEater</a></li>
+</ul>
+
+<h2>19. Lista zakupów na start</h2>
+<table>
+<tr><th>Rzecz</th><th>Po co</th><th>Orientacyjnie</th></tr>
+<tr><td>Zestaw startowy z Arduino Uno (lub klonem) albo Raspberry Pi Pico</td><td>płytka stykowa, przewody, LED-y, rezystory, przyciski, czujniki</td><td>100–200 zł</td></tr>
+<tr><td>Zestaw rezystorów (np. 600 szt., E12)</td><td>żeby zawsze mieć potrzebną wartość</td><td>20–30 zł</td></tr>
+<tr><td>Zestaw kondensatorów ceramicznych i elektrolitycznych</td><td>j.w.</td><td>20–40 zł</td></tr>
+<tr><td>Kilka tranzystorów: BC547/BC337, MOSFET logic level (IRLZ44N), diody 1N4007/1N5819</td><td>rozdział 9 i 10</td><td>10–20 zł</td></tr>
+<tr><td>Multimetr z piszczykiem i automatycznym zakresem</td><td>najważniejsze narzędzie</td><td>60–150 zł</td></tr>
+<tr><td>Lutownica z regulacją temperatury (np. Pinecil, TS101, stacja lutownicza)</td><td>lutowanie</td><td>100–350 zł</td></tr>
+<tr><td>Cyna 0,5–0,8 mm z topnikiem, topnik w żelu/pisaku, plecionka do rozlutowywania</td><td>lutowanie i poprawki</td><td>30–60 zł</td></tr>
+<tr><td>Zestaw do nauki lutowania (np. migające LED, zegar)</td><td>pierwsze luty</td><td>15–40 zł</td></tr>
+<tr><td>Obcinaczki boczne, pinceta, okulary ochronne</td><td>praca i bezpieczeństwo</td><td>30–60 zł</td></tr>
+<tr><td>Zasilacz 5 V USB / 9–12 V, koszyk na baterie AA</td><td>zasilanie projektów</td><td>20–40 zł</td></tr>
+</table>
+<p class="small">Ceny orientacyjne. Elementy kupisz m.in. w TME, Botland, Kamami, Allegro, a taniej i dłużej z LCSC/AliExpress.</p>
+<div class="box tip"><b class="t">Co dalej: krok 2</b>Gdy zdasz egzamin w aplikacji i zrobisz 24/30 zadań: instalujesz <b>KiCad</b> i projektujesz pierwszą prostą płytkę (LED + rezystor + złącze zasilania, sam montaż THT). Potem shield do Arduino, a potem własna płytka z mikrokontrolerem. Powodzenia!</div>
+
+</body>
+</html>

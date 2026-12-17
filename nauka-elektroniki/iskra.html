@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iskra elektronika</title>
+<meta name="claude:search" content="Gra do nauki podstaw elektroniki w stylu Duolingo: ścieżka lekcji na zielonej płytce drukowanej, krótka teoria i pytania z wyborem, liczeniem, łączeniem w pary i układaniem kolejności. Prawo Ohma, moc, dzielnik napięcia, kod kolorów rezystorów, kondensatory, diody LED, tranzystory, zasilanie, multimetr i lutowanie. Punkty XP, seria dni, baterie-życia, nieskończony trening z losowymi zadaniami i ściąga wzorów.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--pcb:#0b4a31;--pcb2:#08392a;--deep:#052a1d;--line:#16704c;--cu:#e3a94f;--cu2:#f6cf7f;--ink:#f3f7f1;--mute:#a9c9b8;--led:#ff4f6d;--ok:#62e8ad;--panel:#0d5638}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--pcb);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;
+background-image:radial-gradient(circle at 12px 12px,rgba(227,169,79,.16) 3px,transparent 4px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px);background-size:96px 96px,24px 24px,24px 24px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--cu2);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--deep);border-bottom:2px solid var(--line);padding:10px max(16px,4vw);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{font-size:22px;display:flex;align-items:center;gap:8px;margin-right:auto}
+.stat{display:flex;align-items:center;gap:6px;font-weight:700;background:var(--pcb2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:15px}
+.stat svg{width:18px;height:18px}
+.iconbtn{background:var(--pcb2);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 14px;font-weight:600}
+main{max-width:1100px;margin:0 auto;padding:24px max(16px,4vw) 60px;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.hero{display:flex;gap:16px;align-items:center;margin-bottom:8px}
+.hero h2{font-size:clamp(30px,4.5vw,46px)}
+.hero p{margin:6px 0 0;color:var(--mute)}
+.path{position:relative;padding:20px 0 40px;--k:1}
+@media(max-width:600px){.path{--k:.4}}
+.path svg.trace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.unit{position:relative;display:flex;flex-direction:column;align-items:center;width:max-content;max-width:100%;margin:0 auto 26px}
+.node{width:84px;height:84px;border-radius:50%;border:0;background:#1d7a55;box-shadow:0 7px 0 #0c3e2b,inset 0 -6px 0 rgba(0,0,0,.18);display:grid;place-items:center;font:700 26px "Space Grotesk",sans-serif;position:relative;transition:transform .1s}
+.node:active{transform:translateY(4px);box-shadow:0 3px 0 #0c3e2b}
+.node.done{background:linear-gradient(160deg,var(--cu2),var(--cu));color:#3b2506;box-shadow:0 7px 0 #8a5d1c,inset 0 -6px 0 rgba(0,0,0,.12)}
+.node.cur{background:#ffffff;color:var(--pcb);box-shadow:0 7px 0 #9fc2b1;animation:pulse 1.8s infinite}
+.node.lock{background:#2b4d40;color:#6f8f80;box-shadow:0 7px 0 #1b3329;cursor:not-allowed}
+.node::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid rgba(227,169,79,.35)}
+@keyframes pulse{50%{box-shadow:0 7px 0 #9fc2b1,0 0 0 10px rgba(255,255,255,.12)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.ulabel{margin-top:16px;text-align:center;background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:6px 14px;max-width:260px}
+.ulabel b{display:block;font-family:"Space Grotesk";font-size:17px}
+.ulabel small{color:var(--mute);font-size:13px}
+.stars{color:var(--cu2);letter-spacing:2px;font-size:14px}
+aside{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h3{font-size:19px;margin-bottom:8px}
+.bar{height:14px;border-radius:999px;background:#123d2d;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cu),var(--cu2));border-radius:999px;transition:width .4s}
+.big{display:block;width:100%;min-height:50px;border:0;border-radius:14px;font-weight:700;font-size:16px;background:var(--cu);color:#2d1c04;box-shadow:0 5px 0 #8a5d1c;margin-top:10px}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 #8a5d1c}
+.big.alt{background:#e9f3ee;color:var(--pcb);box-shadow:0 5px 0 #8fb3a2}
+.big:disabled{background:#2b4d40;color:#7d9b8d;box-shadow:0 5px 0 #1b3329;cursor:default}
+.muted{color:var(--mute);font-size:14px}
+/* lesson */
+#L{position:fixed;inset:0;z-index:20;background:var(--pcb2);display:none;flex-direction:column}
+#L.on{display:flex}
+.ltop{display:flex;align-items:center;gap:14px;padding:14px max(16px,4vw);max-width:900px;width:100%;margin:0 auto}
+.x{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;font-size:22px}
+.ltop .bar{flex:1;height:18px}
+.hearts{display:flex;gap:3px}
+.hearts svg{width:16px;height:26px}
+.lbody{flex:1;overflow-y:auto;padding:10px max(16px,4vw) 30px}
+.lin{max-width:720px;margin:0 auto}
+.qtype{color:var(--cu2);font-weight:700;font-size:14px;margin:8px 0}
+.qtext{font:700 clamp(21px,3.2vw,28px)/1.25 "Space Grotesk",sans-serif;margin:0 0 20px}
+.opts{display:grid;gap:12px}
+.opt{text-align:left;padding:15px 18px;min-height:56px;border-radius:14px;border:2px solid var(--line);border-bottom-width:5px;background:var(--pcb);font-size:17px;display:flex;gap:12px;align-items:center}
+.opt kbd{flex:none;width:28px;height:28px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;font:600 13px Inter;color:var(--mute)}
+.opt.sel{border-color:var(--cu2);background:#2c5a3a}
+.opt.good{border-color:var(--ok);background:#145c40}
+.opt.bad{border-color:var(--led);background:#5a2433}
+.opt:disabled{cursor:default}
+.tf{grid-template-columns:1fr 1fr}
+.numrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.numrow input{font:700 24px "Space Grotesk";width:220px;max-width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--pcb);color:var(--ink)}
+.numrow span{font:700 24px "Space Grotesk";color:var(--cu2)}
+.hint{color:var(--mute);font-size:14px;margin-top:10px}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mcols div{display:grid;gap:10px;align-content:start}
+.mbtn{padding:12px;min-height:52px;border-radius:12px;border:2px solid var(--line);border-bottom-width:5px;background:var(--pcb);font-size:15px}
+.mbtn.sel{border-color:var(--cu2)}
+.mbtn.ok{opacity:.35;border-color:var(--ok);cursor:default}
+.mbtn.no{border-color:var(--led);background:#5a2433}
+.ans{min-height:64px;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;padding:8px 0;margin-bottom:18px}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.tok{padding:10px 14px;min-height:46px;border-radius:12px;border:2px solid var(--line);border-bottom-width:4px;background:var(--pcb);font-size:15px}
+.tok.used{visibility:hidden}
+.foot{border-top:2px solid var(--line);padding:16px max(16px,4vw)}
+.foot.good{background:#0f5a3d;border-color:var(--ok)}
+.foot.bad{background:#4b1f2b;border-color:var(--led)}
+.fin{max-width:720px;margin:0 auto;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.fb{flex:1 1 300px}
+.fb b{font:700 20px "Space Grotesk";display:block}
+.foot.good .fb b{color:var(--ok)}.foot.bad .fb b{color:#ff9aab}
+.fb p{margin:4px 0 0;font-size:15px}
+.fin .big{width:auto;min-width:170px;margin:0;flex:0 0 auto}
+.theory{background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:22px}
+.theory h3{font-size:24px;margin-bottom:10px;color:var(--cu2)}
+.theory p{margin:0 0 12px;font-size:17px}
+.theory .fx{font:700 22px "Space Grotesk";background:var(--pcb);border-radius:12px;padding:10px 14px;display:inline-block;margin:4px 0 12px;color:var(--ink)}
+.theory svg{max-width:100%;height:auto;display:block;margin:6px auto 12px}
+.res svg{display:block;margin:0 auto 18px;max-width:100%}
+.done{text-align:center;padding-top:30px}
+.done h2{font-size:clamp(30px,5vw,44px);margin:14px 0 8px}
+.chips{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.chip{border:2px solid var(--cu);border-radius:14px;padding:10px 18px;min-width:120px}
+.chip b{display:block;font:700 26px "Space Grotesk";color:var(--cu2)}
+#S{position:fixed;inset:0;z-index:30;background:rgba(3,25,17,.8);display:none;place-items:center;padding:16px}
+#S.on{display:grid}
+#S .card{max-width:640px;width:100%;max-height:90%;overflow:auto}
+.ft{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:baseline}
+.ft b{font-family:"Space Grotesk";color:var(--cu2);font-size:18px;white-space:nowrap}
+.mascot{flex:none}
+.mascot .glow{transition:opacity .3s}
+@media(max-width:520px){.tf{grid-template-columns:1fr}.mcols .mbtn{font-size:14px}header h1 span{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="17" r="12" fill="#ff4f6d"/><rect x="8" y="26" width="24" height="5" rx="2" fill="#c63a52"/><rect x="13" y="31" width="3" height="8" fill="#e3a94f"/><rect x="24" y="31" width="3" height="6" fill="#e3a94f"/><circle cx="16" cy="15" r="2.2" fill="#2b0a12"/><circle cx="24" cy="15" r="2.2" fill="#2b0a12"/></svg>Iskra <span>&nbsp;· elektronika od zera</span></h1>
+  <div class="stat" title="Seria dni"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#f6cf7f"/></svg><span id="hStreak">0</span> dni</div>
+  <div class="stat" title="Punkty doświadczenia"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#e3a94f"/><circle cx="12" cy="12" r="4" fill="#0b4a31"/></svg><span id="hXp">0</span> XP</div>
+  <button class="iconbtn" id="bSnd" aria-pressed="true">Dźwięk: wł.</button>
+</header>
+
+<main>
+  <section>
+    <div class="hero">
+      <svg class="mascot" id="heroM" width="92" height="110" viewBox="0 0 92 110" aria-hidden="true"></svg>
+      <div><h2>Twoja ścieżka elektronika</h2><p>13 lekcji od „co to jest prąd” do lutowania. Każda trwa 5–8 minut.</p></div>
+    </div>
+    <div class="path" id="path"></div>
+  </section>
+  <aside>
+    <div class="card">
+      <h3>Cel dzienny</h3>
+      <div class="bar"><i id="goalBar" style="width:0"></i></div>
+      <p class="muted" id="goalTxt">0 / 30 XP dzisiaj</p>
+    </div>
+    <div class="card">
+      <h3>Trening bez końca</h3>
+      <p class="muted">Losowe zadania obliczeniowe: prawo Ohma, moc, rezystor do LED, dzielnik, kod kolorów, przedrostki. Bez utraty baterii.</p>
+      <button class="big" id="bTrain">Trenuj 10 zadań</button>
+    </div>
+    <div class="card">
+      <h3>Ściąga</h3>
+      <p class="muted">Wszystkie wzory i tabele w jednym miejscu.</p>
+      <button class="big alt" id="bSheet">Otwórz ściągę</button>
+    </div>
+    <div class="card">
+      <h3>Postęp</h3>
+      <div class="bar"><i id="allBar" style="width:0"></i></div>
+      <p class="muted" id="allTxt"></p>
+      <button class="big alt" id="bReset">Zacznij od nowa</button>
+    </div>
+  </aside>
+</main>
+
+<div id="L" role="dialog" aria-modal="true" aria-label="Lekcja">
+  <div class="ltop"><button class="x" id="lx" aria-label="Zamknij lekcję">✕</button><div class="bar"><i id="lbar" style="width:0"></i></div><div class="hearts" id="lh"></div></div>
+  <div class="lbody"><div class="lin" id="lin"></div></div>
+  <div class="foot" id="lfoot"><div class="fin"><div class="fb" id="fb"></div><button class="big" id="lgo" disabled>Sprawdź</button></div></div>
+</div>
+
+<div id="S" role="dialog" aria-modal="true" aria-label="Ściąga">
+  <div class="card">
+    <h3 style="font-size:26px">Ściąga elektronika</h3>
+    <div class="ft" style="margin-top:14px">
+      <b>U = I · R</b><span>Prawo Ohma. I = U / R, R = U / I. Volt = amper × om.</span>
+      <b>P = U · I</b><span>Moc w watach. Też P = I² · R oraz P = U² / R.</span>
+      <b>R = R1 + R2</b><span>Rezystory szeregowo (jeden za drugim): opory się sumują.</span>
+      <b>R = R1·R2/(R1+R2)</b><span>Dwa rezystory równolegle. Wynik zawsze mniejszy od najmniejszego.</span>
+      <b>Uwy = Uwe · R2/(R1+R2)</b><span>Dzielnik napięcia (R2 to rezystor do masy).</span>
+      <b>R = (Uzas − Uf) / I</b><span>Rezystor do diody LED. Uf: czerwona ≈2 V, zielona ≈2,2 V, niebieska/biała ≈3 V.</span>
+      <b>τ = R · C</b><span>Stała czasowa. Po 5τ kondensator jest praktycznie naładowany.</span>
+      <b>C = C1 + C2</b><span>Kondensatory równolegle się sumują (odwrotnie niż rezystory).</span>
+      <b>P = (Uwe−Uwy)·I</b><span>Ciepło tracone w stabilizatorze liniowym.</span>
+      <b>k M m µ n p</b><span>kilo ×1000, mega ×1 000 000, mili ÷1000, mikro ÷1 000 000, nano ÷10⁹, piko ÷10¹².</span>
+      <b>0 1 2 3 4</b><span>Kolory: czarny brązowy czerwony pomarańczowy żółty</span>
+      <b>5 6 7 8 9</b><span>zielony niebieski fioletowy szary biały. Złoty pasek = ±5%.</span>
+      <b>103</b><span>Kod SMD/ceramiczny: 10 i trzy zera → 10 000 (Ω albo pF). 104 = 100 nF.</span>
+      <b>Kirchhoff I</b><span>Prąd, który wpływa do węzła, z niego wypływa.</span>
+      <b>Kirchhoff II</b><span>Suma napięć w zamkniętej pętli wynosi zero.</span>
+    </div>
+    <button class="big" id="sx">Zamknij</button>
+  </div>
+</div>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const $=i=>document.getElementById(i);
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=(n,d=3)=>Number(n).toLocaleString('pl-PL',{maximumFractionDigits:d});
+const fmtR=r=>r>=1e6?fmt(r/1e6,2)+' MΩ':r>=1e3?fmt(r/1e3,2)+' kΩ':fmt(r,2)+' Ω';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const E=[10,12,15,18,22,27,33,39,47,56,68,82];
+const RV=[100,150,220,330,470,680,1000,1500,2200,3300,4700,10000];
+
+/* ---------- mascot ---------- */
+function mascot(mood){
+  const mouth=mood==='sad'?'M36 66 Q46 58 56 66':'M34 60 Q46 74 58 60';
+  return `<circle class="glow" cx="46" cy="44" r="40" fill="#ff4f6d" opacity="${mood==='sad'?0:.18}"/>
+  <path d="M18 46 a28 28 0 0 1 56 0 v26 h-56z" fill="#ff4f6d"/>
+  <path d="M26 30 a22 22 0 0 1 16 -10" stroke="#ffd0d8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="12" y="70" width="68" height="10" rx="4" fill="#c63a52"/>
+  <rect x="30" y="80" width="6" height="26" fill="#e3a94f"/><rect x="56" y="80" width="6" height="20" fill="#e3a94f"/>
+  <ellipse cx="36" cy="48" rx="5" ry="${mood==='sad'?3:6}" fill="#2b0a12"/><ellipse cx="56" cy="48" rx="5" ry="${mood==='sad'?3:6}" fill="#2b0a12"/>
+  <circle cx="37.5" cy="45.5" r="1.8" fill="#fff"/><circle cx="57.5" cy="45.5" r="1.8" fill="#fff"/>
+  <path d="${mouth}" stroke="#2b0a12" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+}
+$('heroM').innerHTML=mascot('happy');
+
+/* ---------- small svgs for theory ---------- */
+const svgWater=`<svg viewBox="0 0 420 150" width="420"><rect x="10" y="20" width="70" height="110" rx="8" fill="#2f86c9"/><rect x="10" y="20" width="70" height="30" rx="8" fill="#9fd4ff"/><text x="45" y="148" fill="#f6cf7f" font-size="14" text-anchor="middle">wieża = napięcie</text><rect x="80" y="104" width="300" height="18" fill="#2f86c9"/><rect x="220" y="108" width="50" height="10" fill="#0b4a31"/><rect x="220" y="104" width="50" height="4" fill="#e3a94f"/><rect x="220" y="118" width="50" height="4" fill="#e3a94f"/><text x="245" y="96" fill="#f6cf7f" font-size="14" text-anchor="middle">zwężenie = opór</text><path d="M110 113 h60 m-10 -6 l10 6 l-10 6" stroke="#fff" stroke-width="3" fill="none"/><text x="140" y="146" fill="#f6cf7f" font-size="14" text-anchor="middle">przepływ = prąd</text></svg>`;
+const svgOhm=`<svg viewBox="0 0 220 170" width="220"><path d="M110 10 L210 160 L10 160 Z" fill="#0b4a31" stroke="#e3a94f" stroke-width="4"/><line x1="45" y1="105" x2="175" y2="105" stroke="#e3a94f" stroke-width="3"/><line x1="110" y1="105" x2="110" y2="160" stroke="#e3a94f" stroke-width="3"/><text x="110" y="88" font-size="34" font-weight="700" fill="#fff" text-anchor="middle">U</text><text x="70" y="145" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">I</text><text x="150" y="145" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">R</text></svg>`;
+const svgSerPar=`<svg viewBox="0 0 420 120" width="420"><g stroke="#f3f7f1" stroke-width="3" fill="none"><path d="M10 40 h30 m60 0 h30 m60 0 h30"/><rect x="40" y="30" width="60" height="20" fill="#d9b37a"/><rect x="130" y="30" width="60" height="20" fill="#d9b37a"/><path d="M250 60 h30 v-30 h20 m60 0 h20 v30 h30 M280 60 v30 h20 m60 0 h20 v-30"/><rect x="300" y="20" width="60" height="20" fill="#d9b37a"/><rect x="300" y="80" width="60" height="20" fill="#d9b37a"/></g><text x="110" y="95" fill="#f6cf7f" font-size="15" text-anchor="middle">szeregowo</text><text x="330" y="116" fill="#f6cf7f" font-size="15" text-anchor="middle">równolegle</text></svg>`;
+const svgDiv=`<svg viewBox="0 0 260 200" width="260"><g stroke="#f3f7f1" stroke-width="3" fill="none"><path d="M60 10 v30 m0 50 v30 m0 50 v20"/><path d="M60 120 h120"/><rect x="48" y="40" width="24" height="50" fill="#d9b37a"/><rect x="48" y="130" width="24" height="40" fill="#d9b37a"/><path d="M40 190 h40"/></g><text x="72" y="22" fill="#fff" font-size="15">Uwe</text><text x="84" y="70" fill="#f6cf7f" font-size="16">R1</text><text x="84" y="155" fill="#f6cf7f" font-size="16">R2</text><text x="186" y="125" fill="#fff" font-size="15">Uwy</text><text x="90" y="196" fill="#a9c9b8" font-size="13">masa (GND)</text></svg>`;
+const svgLed=`<svg viewBox="0 0 360 130" width="360"><g stroke="#f3f7f1" stroke-width="3" fill="none"><path d="M20 30 h50 m70 0 h60 m40 0 h70 v80 h-290 z"/><rect x="70" y="20" width="70" height="20" fill="#d9b37a"/><path d="M200 15 v30 l30 -15 z" fill="#ff4f6d"/><path d="M230 15 v30"/><path d="M215 5 l10 -10 m0 0 l-6 0 m6 0 l0 6 M228 8 l10 -10"/></g><text x="105" y="62" fill="#f6cf7f" font-size="15" text-anchor="middle">R</text><text x="215" y="66" fill="#f6cf7f" font-size="15" text-anchor="middle">LED</text><text x="160" y="104" fill="#fff" font-size="15" text-anchor="middle">+ zasilanie … masa −</text></svg>`;
+const svgNpn=`<svg viewBox="0 0 300 200" width="300"><g stroke="#f3f7f1" stroke-width="3" fill="none"><path d="M200 10 v30 m0 40 v20"/><rect x="186" y="40" width="28" height="40" fill="#d9b37a"/><path d="M20 140 h50 m50 0 h40"/><rect x="70" y="130" width="50" height="20" fill="#d9b37a"/><path d="M160 115 v50 M160 130 l40 -30 v0 M160 150 l40 30 v10"/><path d="M188 172 l12 8 l-3 -14" fill="#f3f7f1"/><path d="M180 195 h40"/></g><text x="214" y="64" fill="#f6cf7f" font-size="14">silnik / LED</text><text x="95" y="172" fill="#f6cf7f" font-size="14" text-anchor="middle">Rb</text><text x="8" y="132" fill="#fff" font-size="13">pin</text><text x="226" y="112" fill="#fff" font-size="13">C</text><text x="140" y="128" fill="#fff" font-size="13">B</text><text x="226" y="190" fill="#fff" font-size="13">E → masa</text></svg>`;
+const svgBread=`<svg viewBox="0 0 400 150" width="400"><rect x="0" y="0" width="400" height="150" rx="8" fill="#eee9dc"/><g fill="#3a3a3a">${Array.from({length:18},(_,i)=>Array.from({length:5},(_,j)=>`<rect x="${24+i*20}" y="${30+j*14}" width="6" height="6"/>`).join('')).join('')}${Array.from({length:18},(_,i)=>`<rect x="${24+i*20}" y="12" width="6" height="6"/><rect x="${24+i*20}" y="132" width="6" height="6"/>`).join('')}</g><rect x="21" y="27" width="12" height="70" fill="none" stroke="#ff4f6d" stroke-width="3"/><line x1="18" y1="15" x2="382" y2="15" stroke="#ff4f6d" stroke-width="2"/><line x1="18" y1="135" x2="382" y2="135" stroke="#2f86c9" stroke-width="2"/><text x="210" y="116" fill="#3a3a3a" font-size="13" text-anchor="middle">kolumna 5 dziurek = jedno połączenie; szyny + i − wzdłuż</text></svg>`;
+
+/* ---------- resistor drawing ---------- */
+const COL=[['czarny','#111'],['brązowy','#7a4a1f'],['czerwony','#d42b2b'],['pomarańczowy','#ff8a1f'],['żółty','#ffe12e'],['zielony','#1fa64a'],['niebieski','#2a63d9'],['fioletowy','#8b3fd1'],['szary','#8c8c8c'],['biały','#fafafa']];
+function resSvg(d1,d2,m){
+  const b=[COL[d1][1],COL[d2][1],COL[m][1]];
+  return `<svg viewBox="0 0 320 90" width="320" aria-label="Rezystor z paskami ${COL[d1][0]}, ${COL[d2][0]}, ${COL[m][0]}, złoty"><line x1="0" y1="45" x2="320" y2="45" stroke="#c9c9c9" stroke-width="6"/><rect x="70" y="18" width="180" height="54" rx="22" fill="#e6c79a"/><rect x="70" y="18" width="180" height="14" rx="7" fill="#f3dcb8"/>${b.map((c,i)=>`<rect x="${100+i*30}" y="18" width="16" height="54" fill="${c}" stroke="rgba(0,0,0,.25)"/>`).join('')}<rect x="210" y="18" width="14" height="54" fill="#c9a227"/></svg><p class="hint" style="text-align:center">Paski od lewej: ${COL[d1][0]}, ${COL[d2][0]}, ${COL[m][0]}, złoty</p>`;
+}
+
+/* ---------- generators ---------- */
+const G={
+ ohm(){const t=rnd([0,1,2]),R=rnd(RV);
+  if(t===0){const I=rnd([2,5,10,15,20]);return{k:'num',q:`Przez rezystor ${fmtR(R)} płynie prąd ${I} mA. Jakie napięcie jest na rezystorze?`,a:I/1000*R,u:'V',tol:.03,e:`U = I · R = ${fmt(I/1000)} A · ${fmt(R)} Ω = ${fmt(I/1000*R)} V. Pamiętaj: mA zamieniasz na A (dzielisz przez 1000).`}}
+  if(t===1){const U=rnd([3.3,5,9,12]);return{k:'num',q:`Do rezystora ${fmtR(R)} podłączono ${fmt(U)} V. Jaki prąd płynie?`,a:U/R*1000,u:'mA',tol:.03,e:`I = U / R = ${fmt(U)} V / ${fmt(R)} Ω = ${fmt(U/R,5)} A = ${fmt(U/R*1000)} mA.`}}
+  const U=rnd([5,9,12]),I=rnd([5,10,20,25]);return{k:'num',q:`Przy napięciu ${U} V płynie ${I} mA. Jaki jest opór?`,a:U/(I/1000),u:'Ω',tol:.03,e:`R = U / I = ${U} V / ${fmt(I/1000)} A = ${fmt(U/(I/1000))} Ω.`}},
+ power(){const t=rnd([0,1]);
+  if(t===0){const U=rnd([5,12,3.3,9]),I=rnd([100,200,500,50]);return{k:'num',q:`Urządzenie przy ${fmt(U)} V pobiera ${I} mA. Ile to mW mocy?`,a:U*I,u:'mW',tol:.02,e:`P = U · I = ${fmt(U)} V · ${I} mA = ${fmt(U*I)} mW (V × mA daje od razu mW).`}}
+  const U=rnd([5,9,12]),R=rnd([100,220,470,1000]);return{k:'num',q:`Rezystor ${fmtR(R)} jest podłączony wprost do ${U} V. Ile mW się w nim grzeje?`,a:U*U/R*1000,u:'mW',tol:.03,e:`P = U² / R = ${U}² / ${R} = ${fmt(U*U/R,4)} W = ${fmt(U*U/R*1000)} mW. ${U*U/R>0.25?'To więcej niż 0,25 W, więc zwykły mały rezystor się przegrzeje!':'Zwykły rezystor 0,25 W wytrzyma.'}`}},
+ series(){const a=rnd(RV),b=rnd(RV),c=rnd([0,0,rnd(RV)]);const s=a+b+c;return{k:'num',q:`Rezystory ${[a,b,c].filter(x=>x).map(fmtR).join(' + ')} połączone szeregowo. Opór zastępczy w omach?`,a:s,u:'Ω',tol:.01,e:`Szeregowo po prostu dodajesz: ${fmt(s)} Ω = ${fmtR(s)}.`}},
+ parallel(){const a=rnd(RV);const same=Math.random()<.4;const b=same?a:rnd(RV);const r=a*b/(a+b);return{k:'num',q:`Dwa rezystory ${fmtR(a)} i ${fmtR(b)} połączone równolegle. Opór zastępczy w omach?`,a:r,u:'Ω',tol:.02,e:same?`Dwa jednakowe równolegle = połowa jednego: ${fmt(r)} Ω.`:`R = R1·R2/(R1+R2) = ${fmt(a*b)}/${fmt(a+b)} = ${fmt(r,1)} Ω. Mniej niż najmniejszy z nich, zgadza się.`}},
+ divider(){const U=rnd([5,9,12]),r1=rnd(RV),r2=rnd(RV),o=U*r2/(r1+r2);return{k:'num',q:`Dzielnik: zasilanie ${U} V, R1 = ${fmtR(r1)} (u góry), R2 = ${fmtR(r2)} (do masy). Jakie napięcie na wyjściu?`,a:o,u:'V',tol:.03,e:`Uwy = ${U} · ${fmt(r2)} / (${fmt(r1)} + ${fmt(r2)}) = ${fmt(o,2)} V.`}},
+ led(){const L=rnd([['czerwoną',2],['zieloną',2.2],['niebieską',3],['białą',3]]),U=rnd(L[1]>=3?[5,9,12]:[3.3,5,9,12]),I=rnd([10,20]),R=(U-L[1])/(I/1000);return{k:'num',q:`Chcesz zasilić diodę ${L[0]} (Uf ≈ ${fmt(L[1])} V) prądem ${I} mA z ${fmt(U)} V. Jaki rezystor?`,a:R,u:'Ω',tol:.04,e:`R = (${fmt(U)} − ${fmt(L[1])}) V / ${fmt(I/1000)} A = ${fmt(R,1)} Ω. W praktyce bierzesz najbliższy większy z szeregu, np. ${fmtR(RV.concat([56,68,82,120,180,270,390,560,820]).sort((x,y)=>x-y).find(v=>v>=R)||R)}.`}},
+ prefix(){const p=rnd([
+   ()=>{const v=rnd([0.02,0.5,0.005,1.2]);return[`${fmt(v)} A = ? mA`,v*1000,'mA','mili = tysięczna część. A → mA: mnożysz przez 1000.']},
+   ()=>{const v=rnd([4700,10000,220,1500]);return[`${fmt(v)} Ω = ? kΩ`,v/1000,'kΩ','kilo = tysiąc. Ω → kΩ: dzielisz przez 1000.']},
+   ()=>{const v=rnd([100,470,10,1000]);return[`${fmt(v)} nF = ? µF`,v/1000,'µF','1 µF = 1000 nF, więc dzielisz przez 1000.']},
+   ()=>{const v=rnd([3.3,1.5,0.25]);return[`${fmt(v)} V = ? mV`,v*1000,'mV','V → mV: mnożysz przez 1000.']},
+   ()=>{const v=rnd([2.2,4.7,1]);return[`${fmt(v)} MΩ = ? kΩ`,v*1000,'kΩ','1 MΩ = 1000 kΩ.']},
+   ()=>{const v=rnd([250,1500,40]);return[`${fmt(v)} mA = ? A`,v/1000,'A','mA → A: dzielisz przez 1000.']}])();
+   return{k:'num',q:`Zamień: ${p[0]}`,a:p[1],u:p[2],tol:.001,e:p[3]}},
+ color(){const d1=1+Math.floor(Math.random()*9),d2=Math.floor(Math.random()*10),m=Math.floor(Math.random()*5),v=(d1*10+d2)*10**m;
+  const opts=[...new Set([v,v*10,v/10>=10?v/10:v*100,(d2*10+d1)*10**m===v?v*1000:(d2*10+d1)*10**m])].slice(0,4);
+  const o=shuf(opts.map(fmtR));return{k:'mc',pre:resSvg(d1,d2,m),q:'Jaka jest wartość tego rezystora?',o,a:o.indexOf(fmtR(v)),e:`${COL[d1][0]} = ${d1}, ${COL[d2][0]} = ${d2}, ${COL[m][0]} = ${m} zer → ${d1}${d2}${'0'.repeat(m)} Ω = ${fmtR(v)}.`}},
+ smd(){const v=rnd([[103,'10 kΩ'],[472,'4,7 kΩ'],[221,'220 Ω'],[104,'100 kΩ'],[101,'100 Ω'],[222,'2,2 kΩ'],[105,'1 MΩ']]);const all=['10 kΩ','4,7 kΩ','220 Ω','100 kΩ','100 Ω','2,2 kΩ','1 MΩ','1 kΩ','47 kΩ'];const o=shuf([v[1],...shuf(all.filter(x=>x!==v[1])).slice(0,3)]);return{k:'mc',q:`Na rezystorze SMD jest napis „${v[0]}”. Ile to?`,o,a:o.indexOf(v[1]),e:`Dwie pierwsze cyfry to liczba, trzecia to liczba zer: ${String(v[0]).slice(0,2)} + ${String(v[0])[2]} zer = ${v[1]}.`}},
+ rc(){const R=rnd([1000,10000,100000]),C=rnd([1,10,100]);const t=R*C/1e6;return{k:'num',q:`R = ${fmtR(R)}, C = ${C} µF. Ile wynosi stała czasowa τ w sekundach?`,a:t,u:'s',tol:.02,e:`τ = R · C = ${fmt(R)} Ω · ${fmt(C/1e6,6)} F = ${fmt(t)} s. Pełne naładowanie ≈ 5τ = ${fmt(5*t)} s.`}}
+};
+
+/* ---------- course content ---------- */
+const U=[
+{id:'u1',t:'Prąd, napięcie, opór',s:'Analogia z wodą',th:[
+ {h:'Prąd to ruch elektronów',p:'<p>W drucie są elektrony, które mogą się przesuwać. Kiedy płyną w jedną stronę, mówimy, że płynie <b>prąd</b>. Prąd mierzymy w <b>amperach (A)</b>.</p><p>Żeby elektrony chciały płynąć, coś musi je pchać. Tym „pchaniem” jest <b>napięcie</b>, mierzone w <b>woltach (V)</b>. Bateria to pompa, która robi napięcie.</p>'},
+ {h:'Wyobraź sobie wodę',p:svgWater+'<p><b>Napięcie</b> to ciśnienie wody (jak wysoko stoi wieża). <b>Prąd</b> to ile wody przepływa na sekundę. <b>Opór (rezystancja)</b> to zwężenie rury, w omach (Ω).</p><p>Większe ciśnienie → więcej wody. Węższa rura → mniej wody. Tyle wystarczy, żeby zrozumieć 80% elektroniki.</p>'},
+ {h:'Obwód musi być zamknięty',p:'<p>Prąd płynie tylko w kółko: z plusa baterii, przez żarówkę, z powrotem do minusa. Przerwiesz drut w jednym miejscu i prąd staje wszędzie. Tak działa wyłącznik.</p><p><b>Masa (GND)</b> to wspólny punkt odniesienia, zwykle minus zasilania. Od niego liczymy napięcia, tak jak wysokość liczymy od poziomu morza.</p>'}],
+ q:[
+ {k:'match',q:'Połącz wielkość z jednostką',p:[['Napięcie','wolt (V)'],['Prąd','amper (A)'],['Opór','om (Ω)'],['Moc','wat (W)']],e:'To cztery podstawowe wielkości. Zapamiętaj je na pamięć.'},
+ {k:'mc',q:'W analogii z wodą napięcie to…',o:['ciśnienie wody','ilość wody płynącej na sekundę','szerokość rury','kolor wody'],a:0,e:'Napięcie to „ciśnienie”, które pcha elektrony.'},
+ {k:'mc',q:'Co mierzymy w amperach?',o:['prąd','napięcie','opór','energię baterii'],a:0,e:'Amper (A) to jednostka prądu, czyli „ile ładunku przepływa na sekundę”.'},
+ {k:'tf',q:'Prąd popłynie przez żarówkę, nawet jeśli do baterii podłączony jest tylko jeden jej przewód.',a:false,e:'Obwód musi być zamknięty: od plusa, przez element, do minusa.'},
+ {k:'mc',q:'Węższa rura w analogii z wodą to…',o:['większy opór','większe napięcie','większy prąd','masa'],a:0,e:'Zwężenie utrudnia przepływ, tak jak rezystor utrudnia przepływ prądu.'},
+ {k:'tf',q:'Masa (GND) to zazwyczaj minus zasilania i punkt, od którego mierzymy napięcia.',a:true,e:'Tak, wszystkie napięcia na schemacie liczy się względem masy.'},
+ {k:'mc',q:'Bateria 9 V, a bateria AA ma 1,5 V. Która mocniej „pcha” elektrony?',o:['9 V','1,5 V','obie tak samo','zależy od koloru'],a:0,e:'Wyższe napięcie = większe „ciśnienie”.'},
+ {k:'order',q:'Ułóż drogę prądu w prostym obwodzie z latarki',w:['plus baterii','przełącznik','żarówka','minus baterii'],e:'Prąd wychodzi z plusa, przechodzi przez elementy i wraca do minusa.'},
+ {k:'mc',q:'Prąd stały (DC) to prąd, który…',o:['płynie cały czas w jedną stronę','zmienia kierunek 50 razy na sekundę','płynie tylko w gniazdku','nie istnieje w bateriach'],a:0,e:'Baterie i zasilacze USB dają prąd stały. W gniazdku 230 V jest prąd zmienny (AC), z którym na początku NIE pracujemy.'}
+ ]},
+{id:'u2',t:'Przedrostki: m, µ, k, M',s:'Mili, mikro, kilo, mega',th:[
+ {h:'Duże i małe liczby',p:'<p>W elektronice wartości są albo bardzo małe (0,000001 F), albo bardzo duże (1 000 000 Ω). Dlatego używamy przedrostków:</p><p class="fx">k = ×1000 &nbsp; M = ×1 000 000</p><p class="fx">m = ÷1000 &nbsp; µ = ÷1 000 000</p><p>Do tego n (nano, ÷10⁹) i p (piko, ÷10¹²), głównie przy kondensatorach.</p>'},
+ {h:'Jak zamieniać',p:'<p>Z większej jednostki na mniejszą: <b>mnożysz</b> przez 1000 (1 A = 1000 mA). Z mniejszej na większą: <b>dzielisz</b> (4700 Ω = 4,7 kΩ).</p><p>Na schematach często piszą <b>4k7</b> zamiast 4,7 kΩ. Litera stoi w miejscu przecinka.</p>'}],
+ q:[
+ {k:'mc',q:'Ile to 1 kΩ?',o:['1000 Ω','100 Ω','0,001 Ω','1 000 000 Ω'],a:0,e:'kilo = tysiąc.'},
+ {k:'mc',q:'Ile to 20 mA w amperach?',o:['0,02 A','0,2 A','2 A','20 000 A'],a:0,e:'mA → A: dzielisz przez 1000.'},
+ {k:'match',q:'Połącz przedrostek z mnożnikiem',p:[['k (kilo)','× 1000'],['M (mega)','× 1 000 000'],['m (mili)','÷ 1000'],['µ (mikro)','÷ 1 000 000']],e:'µ to grecka litera „mi”. Czasem pisze się po prostu „u”, np. 10uF.'},
+ {k:'mc',q:'Na schemacie widzisz „4k7”. To znaczy…',o:['4,7 kΩ','47 kΩ','4,7 Ω','470 Ω'],a:0,e:'Litera k stoi w miejscu przecinka: 4k7 = 4,7 kΩ = 4700 Ω.'},
+ {g:'prefix'},{g:'prefix'},
+ {k:'mc',q:'Ile nanofaradów ma 1 µF?',o:['1000 nF','100 nF','10 nF','1 000 000 nF'],a:0,e:'Każdy kolejny przedrostek to krok ×1000: µ → n.'},
+ {g:'prefix'},
+ {k:'tf',q:'2M2 to 2,2 MΩ, czyli 2 200 000 Ω.',a:true,e:'M = milion, litera w miejscu przecinka.'}
+ ]},
+{id:'u3',t:'Prawo Ohma',s:'U = I · R',th:[
+ {h:'Najważniejszy wzór',p:svgOhm+'<p class="fx">U = I · R</p><p>Napięcie = prąd × opór. Zasłoń palcem to, czego szukasz w trójkącie:</p><p>• szukasz <b>U</b> → zostaje I · R<br>• szukasz <b>I</b> → zostaje U / R<br>• szukasz <b>R</b> → zostaje U / I</p>'},
+ {h:'Przykład krok po kroku',p:'<p>Bateria 9 V, rezystor 1 kΩ. Jaki prąd?</p><p>1. Zamień na podstawowe jednostki: 1 kΩ = 1000 Ω.<br>2. I = U / R = 9 / 1000 = 0,009 A.<br>3. 0,009 A = <b>9 mA</b>.</p><p>Sztuczka: <b>V / kΩ = mA</b>. 9 V / 1 kΩ = 9 mA od razu.</p>'}],
+ q:[
+ {k:'mc',q:'Który wzór jest poprawny?',o:['I = U / R','I = U · R','I = R / U','U = I / R'],a:0,e:'Z trójkąta: I = U / R.'},
+ {k:'mc',q:'Gdy zwiększysz opór, a napięcie zostanie takie samo, prąd…',o:['zmaleje','wzrośnie','się nie zmieni','zmieni kierunek'],a:0,e:'I = U / R. Większe R w mianowniku → mniejszy prąd.'},
+ {k:'num',q:'Bateria 9 V, rezystor 1 kΩ. Ile mA płynie?',a:9,u:'mA',tol:.01,e:'9 V / 1 kΩ = 9 mA.'},
+ {g:'ohm'},
+ {k:'num',q:'Przez rezystor 100 Ω płynie 0,05 A. Jakie jest na nim napięcie?',a:5,u:'V',tol:.01,e:'U = 0,05 A · 100 Ω = 5 V.'},
+ {g:'ohm'},
+ {k:'tf',q:'Gdy podwoisz napięcie na rezystorze, prąd też się podwoi.',a:true,e:'Prąd jest proporcjonalny do napięcia (przy stałym R).'},
+ {g:'ohm'},
+ {k:'num',q:'12 V, prąd 2 mA. Jaki opór w kΩ?',a:6,u:'kΩ',tol:.01,e:'V / mA = kΩ: 12 / 2 = 6 kΩ.'},
+ {g:'ohm'}
+ ]},
+{id:'u4',t:'Moc i ciepło',s:'P = U · I',th:[
+ {h:'Moc to praca na sekundę',p:'<p class="fx">P = U · I</p><p>Moc mierzymy w <b>watach (W)</b>. W rezystorze cała moc zamienia się w <b>ciepło</b>.</p><p>Dwa przydatne warianty: <b>P = I² · R</b> i <b>P = U² / R</b>.</p>'},
+ {h:'Dlaczego to ważne',p:'<p>Zwykły rezystor przewlekany ma moc <b>0,25 W</b> (¼ W). Mały SMD 0603 ma ~0,1 W. Jeśli przez rezystor przejdzie więcej, zacznie dymić.</p><p>Zawsze sprawdzaj: P = U² / R. Np. 12 V na 100 Ω → 144/100 = 1,44 W. Za dużo dla małego rezystora!</p><p>Pojemność baterii w <b>mAh</b>: 2000 mAh przy 100 mA wystarczy na ok. 20 godzin.</p>'}],
+ q:[
+ {k:'mc',q:'Jednostka mocy to…',o:['wat (W)','wolt (V)','amper (A)','om (Ω)'],a:0,e:'Wat. Żarówka 60 W, ładowarka 20 W.'},
+ {k:'num',q:'Lampka przy 12 V pobiera 0,5 A. Ile ma watów?',a:6,u:'W',tol:.01,e:'P = 12 · 0,5 = 6 W.'},
+ {g:'power'},
+ {k:'mc',q:'Na co zamienia się moc w rezystorze?',o:['na ciepło','na światło','na napięcie','na nic, znika'],a:0,e:'Rezystor grzeje się. Dlatego ma ograniczoną moc.'},
+ {g:'power'},
+ {k:'tf',q:'Rezystor 100 Ω podłączony wprost do 12 V bezpiecznie wytrzyma, jeśli ma moc 0,25 W.',a:false,e:'P = 144/100 = 1,44 W. To prawie 6 razy więcej niż 0,25 W.'},
+ {k:'num',q:'Powerbank 10 000 mAh zasila układ pobierający 500 mA. Na ile godzin wystarczy (w teorii)?',a:20,u:'h',tol:.01,e:'10 000 mAh / 500 mA = 20 h. W praktyce trochę mniej przez straty.'},
+ {g:'power'}
+ ]},
+{id:'u5',t:'Szeregowo i równolegle',s:'Łączenie rezystorów',th:[
+ {h:'Dwa sposoby łączenia',p:svgSerPar+'<p><b>Szeregowo</b>: jeden za drugim, prąd ma jedną drogę. Opory się <b>sumują</b>: R = R1 + R2.</p><p><b>Równolegle</b>: obok siebie, prąd ma kilka dróg. Opór wypadkowy jest <b>mniejszy niż najmniejszy</b>: R = R1·R2 / (R1+R2).</p>'},
+ {h:'Szybkie triki',p:'<p>Dwa takie same równolegle = <b>połowa</b> jednego (2 × 1 kΩ → 500 Ω).</p><p>Szeregowo: <b>prąd</b> jest wszędzie taki sam, napięcie się dzieli.<br>Równolegle: <b>napięcie</b> jest takie samo, prąd się dzieli.</p><p>Baterie szeregowo: napięcia się sumują (2 × 1,5 V = 3 V).</p>'}],
+ q:[
+ {k:'num',q:'1 kΩ i 2,2 kΩ szeregowo. Ile kΩ razem?',a:3.2,u:'kΩ',tol:.01,e:'1 + 2,2 = 3,2 kΩ.'},
+ {g:'series'},
+ {k:'num',q:'Dwa rezystory po 1 kΩ równolegle. Ile Ω?',a:500,u:'Ω',tol:.01,e:'Dwa jednakowe równolegle = połowa: 500 Ω.'},
+ {g:'parallel'},
+ {k:'mc',q:'W połączeniu szeregowym, przez każdy element płynie…',o:['ten sam prąd','to samo napięcie','zero prądu','prąd tylko przez pierwszy'],a:0,e:'Prąd ma tylko jedną drogę, więc wszędzie jest taki sam.'},
+ {k:'tf',q:'Rezystory 100 Ω i 10 kΩ równolegle dają ponad 10 kΩ.',a:false,e:'Równolegle wynik jest zawsze mniejszy od najmniejszego, tu ok. 99 Ω.'},
+ {k:'mc',q:'Ile woltów dają trzy baterie AA (1,5 V) połączone szeregowo?',o:['4,5 V','1,5 V','3 V','0,5 V'],a:0,e:'Szeregowo napięcia się dodają.'},
+ {g:'parallel'},
+ {k:'mc',q:'W domu wszystkie gniazdka są połączone…',o:['równolegle, każde ma 230 V','szeregowo','na przemian','wcale'],a:0,e:'Równolegle, dzięki temu każde urządzenie dostaje to samo napięcie.'}
+ ]},
+{id:'u6',t:'Kirchhoff i dzielnik',s:'Prądy w węzłach, napięcia w pętli',th:[
+ {h:'Dwa prawa Kirchhoffa',p:'<p><b>I prawo (prądowe):</b> ile prądu wpływa do węzła, tyle z niego wypływa. Jak skrzyżowanie rur: woda nie znika.</p><p><b>II prawo (napięciowe):</b> idąc dookoła zamkniętej pętli, suma napięć = 0. Bateria 9 V „daje” 9 V, a elementy w pętli razem „zużywają” 9 V.</p>'},
+ {h:'Dzielnik napięcia',p:svgDiv+'<p class="fx">Uwy = Uwe · R2 / (R1 + R2)</p><p>Dwa rezystory szeregowo dzielą napięcie w proporcji ich oporów. Dwa takie same → połowa napięcia.</p><p>Używa się go np. do pomiaru napięcia baterii mikrokontrolerem. <b>Nie</b> nadaje się do zasilania czegokolwiek, co pobiera duży prąd.</p>'}],
+ q:[
+ {k:'num',q:'Do węzła wpływa 30 mA. Jedną gałęzią wypływa 12 mA. Ile wypływa drugą?',a:18,u:'mA',tol:.01,e:'I prawo Kirchhoffa: 30 = 12 + x, więc x = 18 mA.'},
+ {k:'num',q:'Bateria 9 V, LED ma na sobie 2 V. Ile woltów jest na rezystorze w szereg z nim?',a:7,u:'V',tol:.01,e:'II prawo: 9 = 2 + U_R → U_R = 7 V.'},
+ {k:'mc',q:'Dzielnik z dwóch takich samych rezystorów zasilany 10 V daje na wyjściu…',o:['5 V','10 V','2,5 V','0 V'],a:0,e:'Równe rezystory dzielą napięcie po połowie.'},
+ {g:'divider'},
+ {k:'tf',q:'Dzielnik napięcia jest dobrym sposobem, żeby zasilić silnik 6 V z 12 V.',a:false,e:'Pod obciążeniem napięcie dzielnika się „załamie”. Do zasilania używa się stabilizatora albo przetwornicy.'},
+ {g:'divider'},
+ {k:'mc',q:'Chcesz z 5 V zrobić ~3,3 V dla wejścia mikrokontrolera. Który dzielnik (R1 górny, R2 dolny)?',o:['R1 = 1 kΩ, R2 = 2 kΩ','R1 = 2 kΩ, R2 = 1 kΩ','R1 = 1 kΩ, R2 = 1 kΩ','R1 = 10 kΩ, R2 = 1 kΩ'],a:0,e:'5 · 2/(1+2) = 3,33 V.'},
+ {g:'divider'}
+ ]},
+{id:'u7',t:'Rezystory w praktyce',s:'Kod kolorów, SMD, pull-up',th:[
+ {h:'Kod kolorów',p:'<p>Na rezystorach przewlekanych wartość jest zapisana paskami. Pierwsze dwa paski to cyfry, trzeci to <b>liczba zer</b>, złoty na końcu to tolerancja ±5%.</p><p class="fx">0 czarny · 1 brązowy · 2 czerwony · 3 pomarańczowy · 4 żółty · 5 zielony · 6 niebieski · 7 fioletowy · 8 szary · 9 biały</p><p>Kolejność jak w tęczy, od ciemnych: czarny, brąz, potem tęcza (czerwony→fioletowy), szary, biały.</p>'},
+ {h:'SMD i szereg E12',p:'<p>Na małych rezystorach SMD jest kod 3 cyfr: <b>103</b> = 10 i 3 zera = 10 000 Ω = 10 kΩ.</p><p>Rezystory produkuje się tylko w określonych wartościach (szereg <b>E12</b>): 10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82 (razy 1, 10, 100…). Nie kupisz 500 Ω, kupisz 470 Ω albo 560 Ω.</p><p><b>Pull-up</b>: rezystor (np. 10 kΩ) od wejścia do plusa, żeby wejście nie „wisiało w powietrzu”, gdy przycisk jest puszczony.</p>'}],
+ q:[
+ {g:'color'},{g:'color'},
+ {k:'mc',q:'Jaki kolor oznacza cyfrę 4?',o:['żółty','zielony','pomarańczowy','fioletowy'],a:0,e:'0 czarny, 1 brązowy, 2 czerwony, 3 pomarańczowy, 4 żółty.'},
+ {g:'smd'},
+ {g:'color'},
+ {k:'mc',q:'Którą wartość kupisz w sklepie (szereg E12)?',o:['4,7 kΩ','5 kΩ','4,5 kΩ','6 kΩ'],a:0,e:'47 jest w szeregu E12, pozostałe nie.'},
+ {k:'mc',q:'Do czego służy rezystor pull-up przy przycisku?',o:['ustala stan wejścia, gdy przycisk jest puszczony','zwiększa napięcie','chroni przed zwarciem baterii','świeci jak LED'],a:0,e:'Bez niego wejście „pływa” i losowo czyta 0 albo 1.'},
+ {g:'smd'},
+ {k:'tf',q:'Złoty pasek na końcu rezystora oznacza tolerancję ±5%.',a:true,e:'Srebrny to ±10%, brązowy ±1% (w rezystorach 5-paskowych).'}
+ ]},
+{id:'u8',t:'Kondensatory',s:'Małe magazyny ładunku',th:[
+ {h:'Co robi kondensator',p:'<p>Kondensator to dwie płytki oddzielone izolatorem. Gromadzi ładunek jak <b>mały zbiorniczek</b>, który szybko się ładuje i oddaje energię.</p><p>Pojemność w <b>faradach (F)</b>, w praktyce pF, nF, µF. Ważne jest też <b>napięcie maksymalne</b>, np. 16 V: nie przekraczaj go.</p>'},
+ {h:'Rodzaje i zastosowania',p:'<p><b>Ceramiczne</b>: małe, bez biegunowości, do 10 µF. Kod 104 = 100 000 pF = 100 nF.</p><p><b>Elektrolityczne</b>: duże pojemności, mają <b>biegunowość</b> (pasek = minus). Odwrotne podłączenie = może wybuchnąć!</p><p><b>Odsprzęganie</b>: 100 nF przy każdym pinie zasilania układu scalonego, jak najbliżej. Gasi szybkie skoki prądu.</p><p class="fx">τ = R · C</p><p>Stała czasowa: po 5τ kondensator jest praktycznie pełny.</p>'}],
+ q:[
+ {k:'mc',q:'Kondensator najbardziej przypomina…',o:['mały zbiorniczek na ładunek','zawór jednokierunkowy','zwężenie rury','pompę'],a:0,e:'Gromadzi ładunek i oddaje go, gdy trzeba.'},
+ {k:'tf',q:'Kondensator elektrolityczny można podłączyć w dowolną stronę.',a:false,e:'Ma biegunowość. Pasek na obudowie oznacza minus. Odwrotnie może się nagrzać i wybuchnąć.'},
+ {k:'mc',q:'Kod „104” na kondensatorze ceramicznym oznacza…',o:['100 nF','104 pF','10 µF','1 nF'],a:0,e:'10 i 4 zera pF = 100 000 pF = 100 nF.'},
+ {k:'mc',q:'Gdzie stawia się kondensator odsprzęgający 100 nF?',o:['jak najbliżej pinu zasilania układu scalonego','jak najdalej od układu','w szereg z zasilaniem','zamiast rezystora'],a:0,e:'Między VCC a GND, tuż przy układzie.'},
+ {g:'rc'},
+ {k:'tf',q:'Kondensator 16 V można bez problemu użyć przy 24 V.',a:false,e:'Napięcie pracy musi być niższe niż znamionowe, najlepiej z zapasem.'},
+ {k:'mc',q:'Dwa kondensatory 10 µF równolegle dają…',o:['20 µF','5 µF','10 µF','100 µF'],a:0,e:'Kondensatory równolegle się sumują (odwrotnie niż rezystory).'},
+ {g:'rc'},
+ {k:'match',q:'Połącz kondensator z cechą',p:[['Ceramiczny','mały, bez biegunowości'],['Elektrolityczny','duży, ma plus i minus'],['100 nF','odsprzęganie układu'],['Pasek na obudowie','oznacza minus']],e:'Te cztery fakty wystarczą na pierwsze projekty.'}
+ ]},
+{id:'u9',t:'Diody i LED',s:'Zawór jednokierunkowy',th:[
+ {h:'Dioda przepuszcza w jedną stronę',p:'<p>Dioda to <b>zawór zwrotny</b>: prąd płynie od <b>anody (+)</b> do <b>katody (−)</b>. Na obudowie katoda ma pasek.</p><p>Przewodząca dioda krzemowa „zabiera” ok. <b>0,7 V</b>. Schottky ok. 0,3 V.</p><p>Zastosowania: ochrona przed odwrotnym podłączeniem baterii, dioda gasząca przy silniku i przekaźniku.</p>'},
+ {h:'LED zawsze z rezystorem',p:svgLed+'<p>LED nie ma własnego ograniczenia prądu. Bez rezystora spali się w ułamku sekundy.</p><p class="fx">R = (Uzas − Uf) / I</p><p>Uf (spadek na LED): czerwona ≈ 2 V, zielona ≈ 2,2 V, niebieska i biała ≈ 3 V. Prąd zwykle 5–20 mA.</p><p>Dłuższa nóżka LED = <b>anoda (+)</b>.</p>'}],
+ q:[
+ {k:'mc',q:'Dioda przepuszcza prąd…',o:['tylko w jednym kierunku','w obu kierunkach','tylko prąd zmienny','tylko gdy jest ciemno'],a:0,e:'Od anody do katody.'},
+ {k:'mc',q:'Która nóżka LED to plus (anoda)?',o:['dłuższa','krótsza','obojętnie','ta przy płaskim brzegu'],a:0,e:'Dłuższa = anoda (+). Płaski brzeg obudowy jest po stronie katody (−).'},
+ {k:'tf',q:'LED można podłączyć wprost do baterii 9 V bez rezystora.',a:false,e:'Popłynie za duży prąd i dioda się spali.'},
+ {k:'num',q:'Czerwona LED (Uf = 2 V), zasilanie 5 V, prąd 10 mA. Jaki rezystor w Ω?',a:300,u:'Ω',tol:.01,e:'R = (5 − 2) / 0,01 = 300 Ω. Z szeregu wybierasz 330 Ω.'},
+ {g:'led'},
+ {k:'mc',q:'Ile napięcia „zabiera” przewodząca zwykła dioda krzemowa?',o:['ok. 0,7 V','ok. 5 V','0 V','ok. 12 V'],a:0,e:'Ok. 0,6–0,7 V. Schottky ok. 0,2–0,4 V.'},
+ {g:'led'},
+ {k:'mc',q:'Po co dioda równolegle do cewki przekaźnika albo silnika?',o:['gasi szpilkę napięcia przy wyłączaniu','żeby świeciła','żeby zwiększyć moc','zastępuje bezpiecznik'],a:0,e:'Cewka przy wyłączeniu wytwarza wysokie napięcie, które zniszczyłoby tranzystor. Dioda je „zjada”.'},
+ {g:'led'}
+ ]},
+{id:'u10',t:'Tranzystory',s:'Mały prąd steruje dużym',th:[
+ {h:'Tranzystor to elektryczny przełącznik',p:svgNpn+'<p>Pin mikrokontrolera da ok. 20 mA. Silnik chce 500 mA. Tranzystor pozwala <b>małym prądem włączyć duży</b>.</p><p><b>BJT (NPN)</b>: nóżki baza (B), kolektor (C), emiter (E). Prąd w bazę → otwiera drogę C→E. Między pinem a bazą zawsze rezystor (np. 1 kΩ).</p>'},
+ {h:'MOSFET',p:'<p><b>MOSFET (kanał N)</b>: bramka (G), dren (D), źródło (S). Steruje się go <b>napięciem</b> na bramce, prawie bez prądu. Świetny do dużych prądów.</p><p>Szukaj „<b>logic level</b>” MOSFET-ów, które w pełni otwierają się już przy 3,3–5 V z mikrokontrolera.</p><p>Obciążenie (silnik, LED-y) wstawiasz między plus a dren/kolektor, a emiter/źródło idzie do masy. To tzw. <b>low-side switch</b>.</p>'}],
+ q:[
+ {k:'mc',q:'Do czego najczęściej służy tranzystor w hobbystycznych projektach?',o:['jako przełącznik sterowany małym prądem','jako źródło napięcia','do magazynowania energii','do świecenia'],a:0,e:'Mały sygnał z mikrokontrolera włącza duży prąd.'},
+ {k:'match',q:'Połącz nóżki z typem tranzystora',p:[['Baza','BJT'],['Bramka','MOSFET'],['Kolektor','BJT'],['Dren','MOSFET']],e:'BJT: B, C, E. MOSFET: G, D, S.'},
+ {k:'tf',q:'Bazę tranzystora BJT podłącza się do pinu mikrokontrolera przez rezystor.',a:true,e:'Bez rezystora popłynie za duży prąd bazy.'},
+ {k:'mc',q:'MOSFET steruje się głównie…',o:['napięciem na bramce','prądem kolektora','światłem','temperaturą'],a:0,e:'Bramka jest izolowana, wystarczy napięcie.'},
+ {k:'mc',q:'Co znaczy „logic level” MOSFET?',o:['w pełni się otwiera przy 3,3–5 V z mikrokontrolera','działa tylko przy 230 V','jest programowalny','ma wbudowany procesor'],a:0,e:'Zwykłe MOSFET-y potrzebują ok. 10 V na bramce. Logic level wystarczy 3,3–5 V.'},
+ {k:'order',q:'Ułóż drogę prądu silnika w układzie low-side z tranzystorem NPN',w:['plus zasilania','silnik','kolektor','emiter','masa'],e:'Obciążenie jest „nad” tranzystorem, a tranzystor zwiera je do masy.'},
+ {k:'num',q:'Pin 5 V, baza „zabiera” 0,7 V, chcesz 4,3 mA prądu bazy. Jaki rezystor w kΩ?',a:1,u:'kΩ',tol:.02,e:'R = (5 − 0,7) / 4,3 mA = 1 kΩ.'},
+ {k:'tf',q:'Silnik podłączony przez tranzystor nie potrzebuje diody gaszącej.',a:false,e:'Potrzebuje! Szpilka napięcia z silnika może zabić tranzystor.'}
+ ]},
+{id:'u11',t:'Zasilanie',s:'Stabilizatory i przetwornice',th:[
+ {h:'Skąd stałe napięcie',p:'<p>Bateria ma napięcie, które spada w miarę rozładowania. Układy chcą stałego: 5 V albo 3,3 V. Robi to <b>stabilizator</b>.</p><p><b>Liniowy</b> (7805, AMS1117-3.3): prosty, cichy, ale nadmiar napięcia zamienia w <b>ciepło</b>:</p><p class="fx">P = (Uwe − Uwy) · I</p><p>12 V → 5 V przy 0,5 A = 3,5 W ciepła. Potrzebny radiator albo inne rozwiązanie.</p>'},
+ {h:'Przetwornice i dropout',p:'<p><b>Przetwornica impulsowa</b> (buck: obniża, boost: podwyższa) ma sprawność 85–95%. Prawie się nie grzeje, ale jest bardziej skomplikowana i może zakłócać.</p><p><b>Dropout</b>: liniowy stabilizator potrzebuje trochę więcej na wejściu niż na wyjściu. 7805 potrzebuje ok. 7 V, żeby dać 5 V. LDO (low dropout) wystarczy mniej.</p><p>USB daje <b>5 V</b>. Większość nowych układów pracuje na <b>3,3 V</b>.</p>'}],
+ q:[
+ {k:'mc',q:'Co robi stabilizator napięcia?',o:['daje stałe napięcie, mimo zmian na wejściu','podnosi prąd baterii','magazynuje energię','zamienia DC na AC'],a:0,e:'Np. z 7–12 V robi równe 5 V.'},
+ {k:'num',q:'Stabilizator liniowy: wejście 9 V, wyjście 5 V, prąd 0,25 A. Ile W ciepła?',a:1,u:'W',tol:.01,e:'P = (9 − 5) · 0,25 = 1 W.'},
+ {k:'mc',q:'Która przetwornica obniża napięcie?',o:['buck','boost','flyback LED','tranzystor'],a:0,e:'Buck = w dół, boost = w górę.'},
+ {k:'tf',q:'Przetwornica impulsowa zwykle grzeje się mniej niż stabilizator liniowy przy dużej różnicy napięć.',a:true,e:'Ma sprawność 85–95%, a liniowy przy 12→3,3 V tylko ok. 28%.'},
+ {k:'mc',q:'Jakie napięcie daje port USB?',o:['5 V','3,3 V','12 V','230 V'],a:0,e:'Standardowo 5 V (szybkie ładowarki mogą więcej po negocjacji).'},
+ {k:'mc',q:'Co to jest „dropout”?',o:['minimalna różnica między wejściem a wyjściem stabilizatora','maksymalny prąd','temperatura pracy','rodzaj kondensatora'],a:0,e:'Poniżej niej stabilizator przestaje stabilizować.'},
+ {k:'num',q:'Liniowy 12 V → 3,3 V. Jaka to sprawność w procentach (Uwy/Uwe)?',a:27.5,u:'%',tol:.03,e:'3,3 / 12 = 0,275 → 27,5%. Reszta to ciepło. Słabo!'}
+ ]},
+{id:'u12',t:'Schematy i datasheety',s:'Czytanie dokumentacji',th:[
+ {h:'Symbole i oznaczenia',p:'<p>Każdy element na schemacie ma literę: <b>R</b> rezystor, <b>C</b> kondensator, <b>L</b> cewka, <b>D</b> dioda, <b>Q</b> tranzystor, <b>U</b> układ scalony, <b>J</b> złącze, <b>SW</b> przełącznik. Numery: R1, R2, C1…</p><p>Linie to przewody. <b>Kropka</b> na skrzyżowaniu = połączenie. Bez kropki = przewody się tylko krzyżują.</p><p>Etykiety (np. VCC, GND, SDA) łączą miejsca o tej samej nazwie bez rysowania linii.</p>'},
+ {h:'Jak czytać datasheet',p:'<p>1. <b>Pierwsza strona</b>: co to jest i najważniejsze cechy.<br>2. <b>Pinout</b>: które nóżki co robią.<br>3. <b>Absolute Maximum Ratings</b>: granice, po których układ się psuje. Nigdy tam nie pracuj!<br>4. <b>Recommended Operating Conditions</b>: tu masz pracować.<br>5. <b>Typical Application</b>: gotowy schemat od producenta. Najczęściej po prostu go kopiujesz.</p>'}],
+ q:[
+ {k:'match',q:'Połącz literę z elementem',p:[['R','rezystor'],['C','kondensator'],['Q','tranzystor'],['U','układ scalony']],e:'D to dioda, L cewka, J złącze.'},
+ {k:'tf',q:'Dwie linie krzyżujące się bez kropki na schemacie są połączone.',a:false,e:'Połączenie zaznacza się kropką.'},
+ {k:'mc',q:'Która sekcja datasheetu mówi, jakie wartości zniszczą układ?',o:['Absolute Maximum Ratings','Typical Application','Ordering Information','Revision History'],a:0,e:'To granice zniszczenia, nie warunki pracy!'},
+ {k:'mc',q:'Gdzie najszybciej znajdziesz gotowy schemat podłączenia układu?',o:['Typical Application','Absolute Maximum Ratings','Package Dimensions','Disclaimer'],a:0,e:'Producent pokazuje tam, jak go użyć.'},
+ {k:'mc',q:'Etykieta „GND” w dwóch miejscach schematu oznacza…',o:['że te punkty są połączone','dwa różne napięcia','błąd na schemacie','uziemienie do kaloryfera'],a:0,e:'Ta sama nazwa sieci = to samo połączenie.'},
+ {k:'order',q:'Ułóż kolejność czytania nowego datasheetu',w:['pierwsza strona i cechy','pinout','Absolute Maximum Ratings','Typical Application'],e:'Najpierw co to jest, potem nóżki, granice i gotowy przykład.'},
+ {k:'mc',q:'D3 na schemacie to…',o:['trzecia dioda','trzeci rezystor','dren tranzystora','3 V'],a:0,e:'Litera D + numer.'}
+ ]},
+{id:'u13',t:'Narzędzia i bezpieczeństwo',s:'Multimetr, płytka stykowa, lutowanie',th:[
+ {h:'Multimetr',p:'<p><b>Napięcie</b> mierzysz <b>równolegle</b>: sondy przykładasz do dwóch punktów.</p><p><b>Prąd</b> mierzysz <b>szeregowo</b>: musisz przerwać obwód i wpiąć miernik w przerwę. Czerwona sonda w gniazdo „A” lub „mA”.</p><p>Nigdy nie przykładaj miernika ustawionego na prąd do baterii! To zwarcie, przepali bezpiecznik.</p><p>Opór i ciągłość (piszczyk) mierzysz <b>bez zasilania</b>.</p>'},
+ {h:'Płytka stykowa i lutowanie',p:svgBread+'<p>Lutownica ok. <b>320–350 °C</b>. Najpierw grzejesz grotem pad i nóżkę razem (1–2 s), potem przykładasz cynę do nich, nie do grota. Dobry lut jest błyszczący i ma kształt stożka.</p><p><b>Bezpieczeństwo:</b> nie pracuj przy 230 V. Akumulatory Li-ion nie lubią zwarć ani przebicia, mogą się zapalić. Lutuj w przewiewnym miejscu i myj ręce (cyna z ołowiem).</p>'}],
+ q:[
+ {k:'mc',q:'Jak mierzy się napięcie multimetrem?',o:['równolegle, przykładając sondy do dwóch punktów','szeregowo, przerywając obwód','tylko bez zasilania','w gnieździe 10 A'],a:0,e:'Napięcie to różnica między dwoma punktami.'},
+ {k:'mc',q:'Jak mierzy się prąd?',o:['szeregowo, wpinając miernik w przerwę obwodu','równolegle do baterii','dotykając jednej nóżki','na zakresie Ω'],a:0,e:'Prąd musi przepłynąć przez miernik.'},
+ {k:'tf',q:'Można przyłożyć multimetr ustawiony na pomiar prądu bezpośrednio do baterii.',a:false,e:'To zwarcie przez miernik. Spalisz bezpiecznik albo miernik.'},
+ {k:'mc',q:'Na płytce stykowej pięć dziurek w jednej krótkiej kolumnie jest…',o:['połączonych ze sobą','izolowanych','połączonych z masą','połączonych z drugą stroną płytki'],a:0,e:'A dwie połówki płytki są oddzielone rowkiem.'},
+ {k:'order',q:'Ułóż kroki lutowania elementu przewlekanego',w:['przełóż nóżkę przez otwór','przyłóż grot do padu i nóżki','dodaj cynę do miejsca lutowania','odsuń cynę, potem grot','obetnij nadmiar nóżki'],e:'Grzejesz łączone części, a nie cynę na grocie.'},
+ {k:'mc',q:'Dobry lut wygląda…',o:['błyszcząco, jak mały stożek','jak matowa kulka','jak kropla, która nie dotyka padu','jak czarny osad'],a:0,e:'Matowa kulka to często tzw. zimny lut.'},
+ {k:'mc',q:'Opór rezystora w układzie mierzysz…',o:['przy wyłączonym zasilaniu','przy włączonym zasilaniu','na zakresie prądowym','nie da się'],a:0,e:'Pod napięciem pomiar oporu jest błędny i może uszkodzić miernik.'},
+ {k:'tf',q:'Jako początkujący możesz bezpiecznie eksperymentować z napięciem 230 V z gniazdka.',a:false,e:'Nie! Zostań przy bateriach, USB i zasilaczach do 12–24 V.'}
+ ]}
+];
+
+/* ---------- state ---------- */
+const KEY='iskra-v1';
+let S={done:{},xp:0,streak:0,last:'',day:'',dayXp:0};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let snd=true;
+
+/* ---------- sound ---------- */
+let ac=null;
+function beep(ok){if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;(ok?[660,880]:[220,170]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ok?'sine':'square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.11);g.gain.exponentialRampToValueAtTime(ok?.18:.06,t+i*.11+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.11+.2);o.connect(g).connect(ac.destination);o.start(t+i*.11);o.stop(t+i*.11+.22)})}catch(e){}}
+
+/* ---------- home ---------- */
+function home(){
+  const t=today();if(S.day!==t){S.day=t;S.dayXp=0}
+  $('hXp').textContent=S.xp;$('hStreak').textContent=S.streak;
+  $('goalBar').style.width=Math.min(100,S.dayXp/30*100)+'%';$('goalTxt').textContent=`${S.dayXp} / 30 XP dzisiaj`+(S.dayXp>=30?' · cel zrobiony!':'');
+  const n=U.filter(u=>S.done[u.id]).length;$('allBar').style.width=n/U.length*100+'%';$('allTxt').textContent=`${n} z ${U.length} lekcji ukończonych`;
+  const first=U.findIndex(u=>!S.done[u.id]);
+  const off=[0,70,110,70,0,-70,-110,-70];
+  $('path').innerHTML=U.map((u,i)=>{const st=S.done[u.id]?'done':i===first?'cur':i<first||first<0?'done':'lock';
+    return `<div class="unit" style="transform:translateX(calc(${off[i%8]}px * var(--k)))"><button class="node ${st}" data-i="${i}" aria-label="Lekcja ${i+1}: ${u.t}${st==='lock'?' (zablokowana)':''}">${st==='done'?'✓':i+1}</button><div class="ulabel"><b>${u.t}</b><small>${u.s}</small>${S.done[u.id]?`<div class="stars">${'★'.repeat(S.done[u.id])}${'☆'.repeat(3-S.done[u.id])}</div>`:''}</div></div>`}).join('')
+   +`<div class="unit"><button class="node ${first<0?'cur':'lock'}" data-i="exam" aria-label="Egzamin końcowy">★</button><div class="ulabel"><b>Egzamin końcowy</b><small>15 pytań ze wszystkiego</small></div></div>`;
+}
+$('path').addEventListener('click',e=>{const b=e.target.closest('.node');if(!b)return;
+  if(b.classList.contains('lock')){b.animate&&b.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:250});return}
+  const i=b.dataset.i;i==='exam'?startExam():startLesson(+i)});
+
+/* ---------- lesson engine ---------- */
+let L=null;
+const mk=q=>q.g?G[q.g]():q;
+function startLesson(i){const u=U[i];L={mode:'lesson',u,i,cards:u.th.slice(),queue:u.q.map(mk),total:u.q.length,okN:0,hearts:5,miss:0};openL()}
+function startExam(){const all=U.flatMap(u=>u.q);const pick=shuf(all).slice(0,10).map(mk).concat(shuf(Object.keys(G)).slice(0,5).map(g=>G[g]()));L={mode:'exam',cards:[],queue:shuf(pick),total:15,okN:0,hearts:5,miss:0};openL()}
+function startTrain(){const ks=Object.keys(G);L={mode:'train',cards:[],queue:Array.from({length:10},()=>G[rnd(ks)]()),total:10,okN:0,hearts:Infinity,miss:0};openL()}
+function openL(){$('L').classList.add('on');document.body.style.overflow='hidden';step()}
+function closeL(){$('L').classList.remove('on');document.body.style.overflow='';L=null;home()}
+$('lx').onclick=closeL;
+
+function hearts(){$('lh').innerHTML=L.hearts===Infinity?'<span class="muted">trening</span>':Array.from({length:5},(_,i)=>`<svg viewBox="0 0 16 26"><rect x="5" y="0" width="6" height="3" fill="${i<L.hearts?'#e3a94f':'#3a5a4c'}"/><rect x="1" y="3" width="14" height="22" rx="3" fill="${i<L.hearts?'#62e8ad':'#2b4d40'}" stroke="#052a1d"/></svg>`).join('')}
+function setFoot(kind,html,label,dis){const f=$('lfoot');f.className='foot'+(kind?' '+kind:'');$('fb').innerHTML=html;const g=$('lgo');g.textContent=label;g.disabled=!!dis}
+let cur=null,ready=null,phase='q';
+
+function step(){
+  $('lbar').style.width=(L.okN/L.total*100)+'%';hearts();
+  const lin=$('lin');lin.scrollTop=0;
+  if(L.cards.length){const c=L.cards.shift();phase='card';
+    lin.innerHTML=`<p class="qtype">Krótka teoria</p><div class="theory"><h3>${c.h}</h3>${c.p}</div>`;
+    setFoot('','',L.cards.length?'Dalej':'Zaczynamy pytania');return}
+  if(L.hearts<=0)return fail();
+  if(!L.queue.length)return finish();
+  cur=L.queue.shift();phase='q';ready=null;render(cur,lin);
+}
+const TYPES={mc:'Wybierz odpowiedź',tf:'Prawda czy fałsz?',num:'Policz',match:'Połącz w pary',order:'Ułóż w kolejności'};
+function render(q,el){
+  let h=`<p class="qtype">${TYPES[q.k]}</p>`+(q.pre?`<div class="res">${q.pre}</div>`:'')+`<h2 class="qtext">${q.q}</h2>`;
+  if(q.k==='mc'){q._o=q.o.map((t,i)=>({t,i}));if(!q.keep)q._o=shuf(q._o);h+=`<div class="opts">${q._o.map((o,j)=>`<button class="opt" data-j="${j}"><kbd>${j+1}</kbd><span>${o.t}</span></button>`).join('')}</div>`}
+  if(q.k==='tf')h+=`<div class="opts tf"><button class="opt" data-v="1"><kbd>1</kbd>Prawda</button><button class="opt" data-v="0"><kbd>2</kbd>Fałsz</button></div>`;
+  if(q.k==='num')h+=`<div class="numrow"><input id="numIn" inputmode="decimal" autocomplete="off" placeholder="wynik" aria-label="Twoja odpowiedź"><span>${q.u}</span></div><p class="hint">Możesz pisać z przecinkiem. Wystarczy wynik w przybliżeniu.</p>`;
+  if(q.k==='match'){q._l=shuf(q.p.map((p,i)=>({t:p[0],i})));q._r=shuf(q.p.map((p,i)=>({t:p[1],i})));q._m=0;h+=`<div class="mcols"><div>${q._l.map(o=>`<button class="mbtn" data-s="l" data-i="${o.i}">${o.t}</button>`).join('')}</div><div>${q._r.map(o=>`<button class="mbtn" data-s="r" data-i="${o.i}">${o.t}</button>`).join('')}</div></div>`}
+  if(q.k==='order'){q._b=shuf(q.w.map((t,i)=>({t,i})));q._a=[];h+=`<div class="ans" id="ans"></div><div class="bank" id="bank">${q._b.map((o,j)=>`<button class="tok" data-j="${j}">${o.t}</button>`).join('')}</div>`}
+  el.innerHTML=h;setFoot('','','Sprawdź',true);
+  if(q.k==='num'){const n=$('numIn');n.focus();n.oninput=()=>{ready=n.value.trim()?n.value:null;$('lgo').disabled=!ready};n.onkeydown=e=>{if(e.key==='Enter'&&ready){e.preventDefault();go()}}}
+}
+$('lin').addEventListener('click',e=>{
+  if(phase!=='q'||!cur)return;const q=cur;
+  const o=e.target.closest('.opt');
+  if(o&&!o.disabled){document.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');ready=q.k==='mc'?q._o[+o.dataset.j].i:o.dataset.v==='1';$('lgo').disabled=false;return}
+  const m=e.target.closest('.mbtn');
+  if(m&&!m.classList.contains('ok')){const side=m.dataset.s,other=document.querySelector(`.mbtn.sel[data-s="${side==='l'?'r':'l'}"]`);
+    document.querySelectorAll(`.mbtn.sel[data-s="${side}"]`).forEach(x=>x.classList.remove('sel'));
+    if(other){if(other.dataset.i===m.dataset.i){[other,m].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.disabled=true});q._m++;beep(true);if(q._m===q.p.length){ready=true;go()}}
+      else{[other,m].forEach(x=>{x.classList.remove('sel');x.classList.add('no');setTimeout(()=>x.classList.remove('no'),450)});q._bad=1;beep(false)}}
+    else m.classList.add('sel');return}
+  const t=e.target.closest('.tok');
+  if(t){if(t.parentElement.id==='bank'){const j=+t.dataset.j;q._a.push(j);t.classList.add('used');const c=document.createElement('button');c.className='tok';c.dataset.k=j;c.textContent=q._b[j].t;$('ans').appendChild(c)}
+    else{const j=+t.dataset.k;q._a=q._a.filter(x=>x!==j);t.remove();document.querySelector(`#bank .tok[data-j="${j}"]`).classList.remove('used')}
+    ready=q._a.length===q.w.length?true:null;$('lgo').disabled=!ready}
+});
+document.addEventListener('keydown',e=>{if(!L||phase!=='q'||!cur)return;if(e.target.tagName==='INPUT')return;const n=+e.key;const bs=document.querySelectorAll('.opt');if(n>=1&&n<=bs.length){bs[n-1].click()}else if(e.key==='Enter'&&!$('lgo').disabled){e.preventDefault();go()}});
+document.addEventListener('keydown',e=>{if(L&&phase!=='q'&&e.key==='Enter'&&!$('lgo').disabled&&e.target.tagName!=='BUTTON'){e.preventDefault();go()}});
+
+function check(q){
+  if(q.k==='mc')return ready===q.a;
+  if(q.k==='tf')return ready===q.a;
+  if(q.k==='num'){const v=parseFloat(String(ready).replace(/\s/g,'').replace(',','.'));return isFinite(v)&&Math.abs(v-q.a)<=Math.max(Math.abs(q.a)*q.tol,1e-9)}
+  if(q.k==='match')return true;
+  if(q.k==='order')return q._a.every((j,i)=>q._b[j].i===i);
+}
+function answerText(q){
+  if(q.k==='mc')return q.o[q.a];if(q.k==='tf')return q.a?'Prawda':'Fałsz';
+  if(q.k==='num')return fmt(q.a,3)+' '+q.u;if(q.k==='order')return q.w.join(' → ');return'';
+}
+function go(){
+  if(phase==='card'){step();return}
+  if(phase==='fb'){step();return}
+  if(phase==='end'){closeL();return}
+  if(phase==='fail'){const i=L.i;closeL();startLesson(i);return}
+  if(ready===null||ready===undefined)return;
+  const q=cur,ok=check(q);phase='fb';
+  document.querySelectorAll('.opt,.tok,#numIn').forEach(x=>x.disabled=true);
+  if(q.k==='mc'){document.querySelectorAll('.opt').forEach(b=>{const i=q._o[+b.dataset.j].i;if(i===q.a)b.classList.add('good');else if(b.classList.contains('sel'))b.classList.add('bad')})}
+  if(q.k==='tf'){document.querySelectorAll('.opt').forEach(b=>{const v=b.dataset.v==='1';if(v===q.a)b.classList.add('good');else if(b.classList.contains('sel'))b.classList.add('bad')})}
+  beep(ok);
+  if(ok){L.okN++;setFoot('good',`<div style="display:flex;gap:12px;align-items:center"><svg width="54" height="64" viewBox="0 0 92 110">${mascot('happy')}</svg><div><b>${rnd(['Świetnie!','Dokładnie tak!','Masz to!','Iskra jest dumna!','Bezbłędnie!'])}</b><p>${q.e||''}</p></div></div>`,'Dalej')}
+  else{L.miss++;if(L.hearts!==Infinity)L.hearts--;L.queue.push(q.g?q:q);if(L.mode==='train')L.total++;
+    setFoot('bad',`<div style="display:flex;gap:12px;align-items:center"><svg width="54" height="64" viewBox="0 0 92 110">${mascot('sad')}</svg><div><b>Prawidłowo: ${answerText(q)}</b><p>${q.e||''}</p></div></div>`,'Rozumiem')}
+  $('lbar').style.width=(L.okN/L.total*100)+'%';hearts();
+}
+$('lgo').onclick=go;
+
+function bumpXp(x){const t=today();if(S.day!==t){S.day=t;S.dayXp=0}S.xp+=x;S.dayXp+=x;
+  if(S.last!==t){const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');S.streak=S.last===ys?S.streak+1:1;S.last=t}save()}
+function finish(){
+  const stars=L.miss===0?3:L.miss<=2?2:1,xp=L.mode==='train'?10:L.mode==='exam'?30:10+(stars===3?5:0);
+  if(L.mode==='lesson')S.done[L.u.id]=Math.max(S.done[L.u.id]||0,stars);
+  if(L.mode==='exam')S.exam=Math.max(S.exam||0,stars);
+  bumpXp(xp);phase='end';cur=null;$('lbar').style.width='100%';
+  $('lin').innerHTML=`<div class="done"><svg width="140" height="166" viewBox="0 0 92 110">${mascot('happy')}</svg><h2>${L.mode==='exam'?'Egzamin zdany!':L.mode==='train'?'Trening zrobiony!':'Lekcja ukończona!'}</h2><p class="muted">${L.mode==='lesson'?L.u.t:''}</p><div class="chips"><div class="chip"><b>+${xp}</b>XP</div><div class="chip"><b>${'★'.repeat(stars)}${'☆'.repeat(3-stars)}</b>${L.miss} ${L.miss===1?'błąd':'błędów'}</div><div class="chip"><b>${S.streak}</b>dni z rzędu</div></div>${L.mode==='exam'?'<p>Znasz podstawy. Czas na KiCad i pierwszą płytkę!</p>':''}</div>`;
+  setFoot('','','Wróć do ścieżki');beep(true);
+}
+function fail(){phase=L.mode==='lesson'?'fail':'end';cur=null;
+  $('lin').innerHTML=`<div class="done"><svg width="140" height="166" viewBox="0 0 92 110">${mascot('sad')}</svg><h2>Baterie się wyczerpały</h2><p class="muted">Przeczytaj jeszcze raz teorię w tej lekcji i spróbuj ponownie. Błędy to normalna część nauki.</p></div>`;
+  setFoot('',' ',L.mode==='lesson'?'Spróbuj jeszcze raz':'Wróć do ścieżki')}
+
+/* ---------- misc ---------- */
+$('bTrain').onclick=startTrain;
+$('bSheet').onclick=()=>{$('S').classList.add('on');$('sx').focus()};
+$('sx').onclick=()=>$('S').classList.remove('on');
+$('S').onclick=e=>{if(e.target.id==='S')$('S').classList.remove('on')};
+$('bSnd').onclick=()=>{snd=!snd;S.snd=snd;save();$('bSnd').textContent='Dźwięk: '+(snd?'wł.':'wył.');$('bSnd').setAttribute('aria-pressed',snd)};
+let armed=false;
+$('bReset').onclick=()=>{if(!armed){armed=true;$('bReset').textContent='Na pewno? Kliknij jeszcze raz';setTimeout(()=>{armed=false;$('bReset').textContent='Zacznij od nowa'},3000);return}
+  armed=false;S={done:{},xp:0,streak:0,last:'',day:'',dayXp:0,snd};save();$('bReset').textContent='Zacznij od nowa';home()};
+window.__iskra={U,G,check:()=>U.length};
+
+function start(d){
+  try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.done)S=Object.assign(S,s)}catch(e){}
+  if(d&&d.S&&d.S.done&&Object.keys(d.S.done).length>=Object.keys(S.done).length)S=Object.assign(S,d.S);
+  if(S.snd===false){snd=false;$('bSnd').textContent='Dźwięk: wył.';$('bSnd').setAttribute('aria-pressed','false')}
+  window.claude?.hot?.snapshot?.(()=>({S}));
+  home();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
